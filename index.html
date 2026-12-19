@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="si" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INTE 41023 — IT Policy &amp; E-Governance | Scenario Exam Flipbook (Lectures 1–10)</title>
+  <!-- Google Fonts: Plus Jakarta Sans & Noto Sans Sinhala -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans Sinhala"', 'sans-serif'],
+            sinhala: ['"Noto Sans Sinhala"', '"Plus Jakarta Sans"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Base typography & smooth scrolling */
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Sinhala', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Warm Paper Book Mode Palette Overrides */
+    html.paper-mode body {
+      background-color: #f5efe6;
+      color: #1f2937;
+    }
+    html.paper-mode .book-shell {
+      background: linear-gradient(135deg, #fffdf9 0%, #fcf7ee 100%);
+      border-color: #e6dac6;
+      box-shadow: 0 20px 45px -15px rgba(92, 67, 36, 0.18), inset 10px 0 24px -16px rgba(92, 67, 36, 0.25);
+    }
+    html.paper-mode .glass-nav {
+      background: rgba(252, 248, 240, 0.92);
+      border-color: #e4d7c3;
+    }
+    html.paper-mode .card-surface {
+      background-color: #ffffff;
+      border-color: #e6dac6;
+    }
+    html.paper-mode .scenario-en-box {
+      background-color: #f8f3ea;
+      border-color: #dfd0b8;
+    }
+    html.paper-mode .scenario-si-box {
+      background-color: #fef9ec;
+      border-color: #f3d79b;
+    }
+    html.paper-mode .answer-drawer {
+      background-color: #faf7f0;
+      border-color: #e2d5bf;
+    }
+
+    /* 3D Page Flip Perspective & Keyframes */
+    .book-stage {
+      perspective: 2200px;
+    }
+    .book-page-anim {
+      transform-style: preserve-3d;
+      transform-origin: left center;
+      will-change: transform, opacity;
+    }
+    @keyframes flipNextOut {
+      0% { transform: rotateY(0deg) scale(1); opacity: 1; }
+      100% { transform: rotateY(-28deg) translateX(-28px) scale(0.98); opacity: 0; }
+    }
+    @keyframes flipNextIn {
+      0% { transform: rotateY(24deg) translateX(28px) scale(0.98); opacity: 0; }
+      100% { transform: rotateY(0deg) scale(1); opacity: 1; }
+    }
+    @keyframes flipPrevOut {
+      0% { transform: rotateY(0deg) scale(1); opacity: 1; }
+      100% { transform: rotateY(28deg) translateX(28px) scale(0.98); opacity: 0; }
+    }
+    @keyframes flipPrevIn {
+      0% { transform: rotateY(-24deg) translateX(-28px) scale(0.98); opacity: 0; }
+      100% { transform: rotateY(0deg) scale(1); opacity: 1; }
+    }
+    .anim-next-out { animation: flipNextOut 0.2s ease-in forwards; }
+    .anim-next-in  { animation: flipNextIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .anim-prev-out { animation: flipPrevOut 0.2s ease-in forwards; }
+    .anim-prev-in  { animation: flipPrevIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    /* Subtle book spine shadow on desktop */
+    @media (min-width: 768px) {
+      .book-spine {
+        box-shadow: inset 14px 0 28px -18px rgba(0, 0, 0, 0.55);
+      }
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.55); }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col transition-colors duration-300 selection:bg-indigo-500/30">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="glass-nav sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/85 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- Left: TOC Button & Title -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button id="btn-toc" type="button" aria-label="Open Table of Contents"
+          class="p-2.5 rounded-xl bg-slate-800/80 hover:bg-indigo-600/90 text-slate-100 dark:bg-slate-800/80 transition flex items-center gap-1.5 text-xs sm:text-sm font-semibold border border-slate-700/70">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10" />
+          </svg>
+          <span class="hidden sm:inline">පටුන / Index</span>
+        </button>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="text-xs sm:text-sm font-extrabold tracking-tight text-indigo-400 paper-title-accent truncate">INTE 41023</span>
+            <span id="nav-page-badge" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 whitespace-nowrap">
+              Page 1 / 12 • Lec 1
+            </span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-slate-400 truncate">IT Policy &amp; E-Governance • Scenario Exam Flipbook</p>
+        </div>
+      </div>
+
+      <!-- Right: Action Buttons -->
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+        <button id="btn-hooks" type="button"
+          class="px-2.5 sm:px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 text-xs font-bold transition flex items-center gap-1.5">
+          <span>⚡</span>
+          <span class="hidden md:inline">Memory Hooks</span>
+          <span class="md:hidden">Hooks</span>
+        </button>
+
+        <button id="btn-toggle-all" type="button"
+          class="px-2.5 sm:px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 text-xs font-bold transition flex items-center gap-1.5">
+          <span id="toggle-all-icon">👁️</span>
+          <span id="toggle-all-text" class="hidden sm:inline">Show All Answers</span>
+        </button>
+
+        <button id="btn-theme" type="button" title="Toggle Dark / Warm Paper Mode"
+          class="px-2.5 sm:px-3 py-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-700/70 text-xs font-bold transition flex items-center gap-1.5">
+          <span id="theme-icon">📖</span>
+          <span id="theme-label" class="hidden lg:inline">Paper Mode</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Exam Writing Formula & Progress Strip -->
+    <div class="border-t border-slate-800/60 bg-slate-900/60">
+      <div class="max-w-6xl mx-auto px-3 sm:px-6 py-1.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-[11px] sm:text-xs">
+        <div class="flex items-center gap-1.5 text-slate-300 overflow-x-auto whitespace-nowrap">
+          <span class="px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 font-bold">Exam Formula</span>
+          <span><strong>1. What</strong> (1–2 lines)</span>
+          <span class="text-slate-500">→</span>
+          <span><strong>2. Key Points</strong> (Numbered + English terms)</span>
+          <span class="text-slate-500">→</span>
+          <span><strong>3. SL / Global Example</strong></span>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <span class="text-slate-400">Progress:</span>
+          <div class="w-24 h-2 rounded-full bg-slate-800 overflow-hidden border border-slate-700/60">
+            <div id="progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-emerald-400 transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <span id="progress-text" class="font-bold text-emerald-400">0/12</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN BOOK STAGE -->
+  <main class="flex-1 w-full max-w-5xl mx-auto px-3 sm:px-6 py-5 sm:py-7 book-stage">
+    <article id="book-page" class="book-shell book-spine book-page-anim rounded-2xl sm:rounded-3xl border border-slate-800 bg-slate-900/90 shadow-2xl p-4 sm:p-8 transition-colors duration-300">
+      <!-- Dynamic Page Content Rendered Here -->
+    </article>
+
+    <!-- BOTTOM FLIP CONTROLS -->
+    <nav aria-label="Page navigation" class="mt-5 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <button id="btn-prev" type="button"
+        class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-slate-800/90 hover:bg-indigo-600 disabled:opacity-40 disabled:hover:bg-slate-800/90 text-slate-100 font-bold text-sm border border-slate-700/80 transition flex items-center justify-center gap-2 shadow-lg">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+        <span>පෙර පිටුව (Prev Page)</span>
+      </button>
+
+      <!-- Page Dots & Hint -->
+      <div class="flex flex-col items-center gap-1.5">
+        <div id="page-dots" class="flex items-center gap-1.5 flex-wrap justify-center"></div>
+        <p class="text-[11px] text-slate-400">Use <kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-300">←</kbd> <kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-300">→</kbd> keys or swipe left/right to flip pages</p>
+      </div>
+
+      <button id="btn-next" type="button"
+        class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 disabled:hover:bg-indigo-600 text-white font-bold text-sm border border-indigo-500/60 transition flex items-center justify-center gap-2 shadow-lg shadow-indigo-950/50">
+        <span>ඊළඟ පිටුව (Next Page)</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+    </nav>
+  </main>
+
+  <!-- TABLE OF CONTENTS DRAWER -->
+  <div id="toc-overlay" class="fixed inset-0 z-50 hidden">
+    <div id="toc-backdrop" class="absolute inset-0 bg-black/65 backdrop-blur-sm"></div>
+    <aside class="relative z-10 w-full max-w-md h-full bg-slate-900 border-r border-slate-800 shadow-2xl flex flex-col">
+      <div class="p-4 border-b border-slate-800 flex items-center justify-between">
+        <div>
+          <h2 class="text-base font-extrabold text-white">📚 පටුන • Scenario Index (1–12)</h2>
+          <p class="text-xs text-slate-400">ඕනෑම පිටුවකට කෙලින්ම යන්න (Lectures 1–10)</p>
+        </div>
+        <button id="btn-close-toc" type="button" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300">✕</button>
+      </div>
+      <div id="toc-list" class="flex-1 overflow-y-auto p-3 space-y-2"></div>
+      <div class="p-3 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+        <span id="toc-progress-label">0 of 12 studied</span>
+        <button id="btn-reset-progress" type="button" class="text-rose-400 hover:text-rose-300 font-semibold">Reset Progress</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- MEMORY HOOKS CHEAT SHEET MODAL -->
+  <div id="hooks-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6">
+    <div id="hooks-backdrop" class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
+    <div class="relative z-10 w-full max-w-4xl max-h-[88vh] bg-slate-900 border border-slate-700/80 rounded-3xl shadow-2xl flex flex-col overflow-hidden">
+      <div class="p-4 sm:p-5 border-b border-slate-800 flex items-center justify-between bg-slate-950/60">
+        <div>
+          <h2 class="text-base sm:text-lg font-extrabold text-amber-300">⚡ INTE 41023 — Master Memory Hooks &amp; Key Numbers</h2>
+          <p class="text-xs text-slate-400">විභාග ශාලාවට යන්න කලින් අනිවාර්යයෙන් බලාගන්න ඕන කෙටි මතක සටහන්</p>
+        </div>
+        <button id="btn-close-hooks" type="button" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200">✕</button>
+      </div>
+      <div class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5 text-sm">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="hooks-grid"></div>
+        <div class="rounded-2xl border border-indigo-500/30 bg-indigo-500/10 p-4">
+          <h3 class="font-bold text-indigo-300 mb-2">🇱🇰 Key Sri Lankan Acts &amp; Must-Know Exam Numbers</h3>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-slate-200 list-disc pl-5">
+            <li><strong>ETA No. 19 of 2006:</strong> Legal validity for e-records &amp; digital signatures.</li>
+            <li><strong>CCA No. 24 of 2007:</strong> Hacking, DDoS, data tampering, &amp; "Specified Systems".</li>
+            <li><strong>RTI No. 12 of 2016:</strong> Citizen right to public info &amp; Proactive Disclosure.</li>
+            <li><strong>PDPA No. 9 of 2022 (+ Amendment No. 22 of 2025):</strong> DPA, Mandatory State DPO, Max Fine <strong>LKR 10M</strong> (vs EU GDPR <strong>€20M</strong>). Phased commencement (Gazette 2498/16 → Jan 1, 2027).</li>
+            <li><strong>IP Act No. 36 of 2003:</strong> Software licensing &amp; copyright compliance.</li>
+            <li><strong>2030 Blueprint:</strong> $15B Digital Economy (&gt;12% GDP) • $5B Exports • 200,000 Workforce • &lt;1% Transaction Cost.</li>
+            <li><strong>SL Baseline &amp; Stack:</strong> 71% private email • 95% GN no gov.lk • LGN 2.0 (860+ offices) • LGC 2.0 (160+ tenants, 400+ portals, Tier 3, Malabe) • UN EGDI 2018: SL Rank #94 (#1 South Asia).</li>
+            <li><strong>IP Economics &amp; Benchmarks:</strong> IP = up to 80% enterprise value • $300B+ licensing market • &gt;50% VC funding • Estonia X-Road (99% online, P2P) • Singapore SingPass (97%) • India Aadhaar (1.3B+, &lt;$1/user).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST MESSAGE BOX (No alert/confirm) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-800 text-slate-100 border border-slate-700 shadow-xl text-xs font-semibold"></div>
+
+  <script>
+    // =========================================================================
+    // MEMORY HOOKS DATA (Lectures 1–10)
+    // =========================================================================
+    const MEMORY_HOOKS = [
+      { lec: "Lec 1", hook: "E-R-E-A-T-P-C-R", title: "Good Governance Octagon (8)", desc: "Effective & Efficient, Responsive, Equitable & Inclusive, Accountable, Transparent, Participatory, Consensus-oriented, Rule of law." },
+      { lec: "Lec 2", hook: "I - G - R - S", title: "4 Operational Pillars", desc: "Infrastructure (LGN/LGC/SLUDI/NDX), Governance (ICTA/CDO/PDPA), Resources (PPP/Digital Cadres), Stakeholders (SLIDA/Trilingual)." },
+      { lec: "Lec 3", hook: "P-R-F-S-A", title: "Practical Ethics Checklist (5)", desc: "Purpose, Rights, Fairness, Security, Accountability. (+ COBIT: EDM | APO, BAI, DSS, MEA)." },
+      { lec: "Lec 5", hook: "C-S-A-L-C-T", title: "6 Reasons for IT Policies", desc: "Consistency, Security, Accountability, Legal compliance, Continuity, Trust." },
+      { lec: "Lec 5", hook: "R-R-O-D-R-C-M", title: "7-Step Policy Lifecycle", desc: "Requirements → Risks & Law → Objectives → Develop Rules → Review & Approve → Communicate & Implement → Monitor, Audit & Review." },
+      { lec: "Lec 6", hook: "D-I-O-S-T", title: "5 Audit Evidence Methods", desc: "Documents, Interviews, Observation, System records, Testing. (Good = Relevant, Reliable, Sufficient, Documented)." },
+      { lec: "Lec 7", hook: "A-T-A-R", title: "4 Risk Mitigation Strategies", desc: "Avoid, Transfer, Accept, Reduce (Mitigate). Formulas: Likelihood × Impact | Threat × Vulnerability." },
+      { lec: "Lec 8", hook: "P-P-I-C-S-E", title: "6 Characteristics of ICT4D", desc: "People-centred, Purpose-driven, Inclusive, Context-sensitive, Sustainable, Evidence-based." },
+      { lec: "Lec 9", hook: "B-T-A-I-O", title: "5 Reasons to Engage Citizens", desc: "Better decisions, Trust, Accountability, Inclusion, Ownership." },
+      { lec: "Lec 9", hook: "I-C-I-C-E", title: "5 Citizen Participation Levels", desc: "Inform → Consult → Involve → Collaborate → Empower." },
+      { lec: "Lec 10", hook: "C-P-O-I-S-O-E", title: "7-Step Case Study Analysis", desc: "Context → Problem → Objectives → Implementation → Stakeholders → Outcomes → Evaluation & Recommendations." },
+      { lec: "Lec 10", hook: "E-E-A-E-T-S", title: "6 Project Success Criteria", desc: "Effectiveness, Efficiency, Accessibility, Equity, Trust & Safety, Sustainability." }
+    ];
+
+    // =========================================================================
+    // ALL 12 COMPLETE EXAM SCENARIOS (60 SUB-QUESTIONS: a–e)
+    // =========================================================================
+    const SCENARIOS = [
+      // ---------------- PAGE 1 ----------------
+      {
+        id: 1,
+        lecture: "Lecture 1",
+        titleEn: "E-Governance Intro, Models, Architecture & EGDI",
+        titleSi: "විද්‍යුත් පාලනය හැඳින්වීම, ආකෘති, ස්ථර 4 සහ EGDI",
+        scenarioEn: "A Divisional Secretariat in Sri Lanka wants to move its paper-based birth certificate and business permit services online. Citizens complain about long queues, repeated form filling, and slow manual work. Some rural residents have no internet and only speak Sinhala or Tamil. The government plans to connect this office to gov.lk and Lanka Gate.",
+        scenarioSi: "ශ්‍රී ලංකාවේ ප්‍රාදේශීය ලේකම් කාර්යාලයක් දැනට කඩදාසිවලින් කරන උප්පැන්න සහතික සහ ව්‍යාපාර බලපත්‍ර සේවා Online ගෙනියන්න හදනවා. මිනිස්සු පෝලිම් ගැනයි, එකම පෝරම නැවත පුරවන එක ගැනයි පැමිණිලි කරනවා. ගමේ සමහර අයට Internet නැහැ, එයාලා දන්නේ සිංහල හෝ දෙමළ විතරයි. මේ ප්‍රශ්නයෙන් Lecture 1 එකේ E-Gov vs E-Governance, Good Governance Octagon, G2C/G2B/G2G/G2E, ස්ථර 4 සහ EGDI පරීක්ෂා කරනවා.",
+        questions: [
+          {
+            label: "a",
+            qEn: "Explain the difference between E-Government and E-Governance using this office as an example.",
+            qSi: "මෙම කාර්යාලය උදාහරණයට ගෙන E-Government සහ E-Governance අතර වෙනස පැහැදිලි කරන්න.",
+            howToWriteSi: "1. What: දෙකේම කෙටි අර්ථය ලියන්න. 2. Key Points: Focus (Service vs Participation) සහ Centricity (Government vs Citizen) වෙනස දක්වන්න. 3. Example: උප්පැන්න සහතිකය Online දීම vs නව සේවා සඳහා ජනතා අදහස් ගැනීම.",
+            answerEn: [
+              "<strong>E-Government</strong> is the delivery of government services online. It is <strong>service/transaction-focused</strong> and <strong>government-centric</strong> (1-way service delivery).",
+              "<strong>E-Governance</strong> is broader. It uses ICT in governance processes and is <strong>citizen and stakeholder-centric</strong>, focusing on <strong>participation, policy-making, and accountability</strong> (2-way interaction).",
+              "<strong>Example:</strong> Issuing a birth certificate online is <em>E-Government</em>. Asking citizens for online feedback to redesign Divisional Secretariat rules transparently is <em>E-Governance</em>."
+            ]
+          },
+          {
+            label: "b",
+            qEn: "Name any four principles from the 'Good Governance Octagon' that this online project supports.",
+            qSi: "මෙම ඔන්ලයින් ව්‍යාපෘතිය මගින් සහාය දක්වන 'Good Governance Octagon' මූලධර්ම 4ක් නම් කර කෙටියෙන් විස්තර කරන්න.",
+            howToWriteSi: "1. What: Good Governance Octagon එකේ මූලධර්ම 8ක් ඇති බව කියන්න (E-R-E-A-T-P-C-R). 2. Key Points: ඕනෑම 4ක් නම් කරලා එක පේළියෙන් විස්තර කරන්න. 3. Example: පෝලිම් අඩු වීම හා භාෂා 3න් සේවා දීම සම්බන්ධ කරන්න.",
+            answerEn: [
+              "The Good Governance Octagon has 8 principles (<strong>E-R-E-A-T-P-C-R</strong>). Four supported here are:",
+              "<strong>1. Effective &amp; Efficient:</strong> Online forms reduce manual work, queues, and waiting time.",
+              "<strong>2. Transparent:</strong> Citizens can track application status clearly, reducing corruption.",
+              "<strong>3. Equitable &amp; Inclusive:</strong> Providing Sinhala, Tamil, and English access ensures rural citizens are not left out.",
+              "<strong>4. Accountable &amp; Responsive:</strong> Digital records show who processed each permit and speed up responses."
+            ]
+          },
+          {
+            label: "c",
+            qEn: "Identify one G2C, one G2B, one G2G, and one G2E service for this Divisional Secretariat.",
+            qSi: "මෙම ප්‍රාදේශීය ලේකම් කාර්යාලය සඳහා G2C, G2B, G2G සහ G2E සේවා එක බැගින් හඳුනා ගන්න.",
+            howToWriteSi: "1. What: ආකෘති 4 හි සම්පූර්ණ නම ලියන්න. 2. Key Points + Example: එක් එක් ආකෘතියට අදාළ සරල සේවා උදාහරණය බැගින් දෙන්න.",
+            answerEn: [
+              "<strong>G2C (Government to Citizen):</strong> Online birth certificate application and utility bill payments (reduces waiting time).",
+              "<strong>G2B (Government to Business):</strong> Online business permit registration and license renewal (reduces red tape).",
+              "<strong>G2G (Government to Government):</strong> Shared citizen database with the Registrar General's Department to avoid duplicate data entry.",
+              "<strong>G2E (Government to Employee):</strong> Internal HR, payroll, and e-learning portal for Divisional Secretariat staff."
+            ]
+          },
+          {
+            label: "d",
+            qEn: "Map this project to the 4-Layer Sri Lanka E-Governance Architecture.",
+            qSi: "මෙම ව්‍යාපෘතිය ශ්‍රී ලංකාවේ ස්ථර 4 (4-Layer) E-Governance ගෘහ නිර්මාණ ශිල්පයට අනුරූපව දක්වන්න.",
+            howToWriteSi: "1. What: E-Gov Architecture යනු interoperability, security, scalability තහවුරු කරන ව්‍යුහයයි. 2. Key Points + SL Examples: Access, E-Government, E-Business, Infrastructure යන ස්ථර 4ම ලංකාවේ උදාහරණ සමඟ ලියන්න.",
+            answerEn: [
+              "<strong>1. Access Layer:</strong> Channels for users — trilingual (Sinhala/Tamil/English) websites, <strong>GIC-1919</strong> call center, mobile apps, and multi-purpose kiosks for rural users.",
+              "<strong>2. E-Government Layer:</strong> One-stop-shop portal with Single Sign-On — Sri Lanka's Country Portal (<strong>gov.lk</strong>) and Government Mobile Portal.",
+              "<strong>3. E-Business Layer:</strong> Middleware connecting front-end portals to back-end databases/ERPs — <strong>Lanka Gate</strong> messaging middleware.",
+              "<strong>4. Infrastructure Layer:</strong> Foundation networks and servers — <strong>LGN</strong> (Lanka Government Network) and <strong>LGC</strong> (Lanka Government Cloud), managed by <strong>LGII &amp; NOC</strong>."
+            ]
+          },
+          {
+            label: "e",
+            qEn: "Mention two barriers Sri Lanka faces here and explain how the UN EGDI measures progress.",
+            qSi: "මෙහිදී ශ්‍රී ලංකාව මුහුණ දෙන බාධක 2ක් සඳහන් කර, UN EGDI දර්ශකය ප්‍රගතිය මනින ආකාරය පැහැදිලි කරන්න.",
+            howToWriteSi: "1. Barriers: Access/Infrastructure බාධක 2ක් ලියන්න. 2. What is EGDI: රටවල් 193ක් මනින UN දර්ශකය. 3. Formula & SL Example: EGDI = 1/3 (OSI + TII + HCI) සහ 2018 දී ලංකාව 94 වෙනි තැන (දකුණු ආසියාවේ #1) බව ලියන්න.",
+            answerEn: [
+              "<strong>Two Barriers:</strong> (1) <em>Access Layer barrier:</em> Low IT literacy, language barriers, and limited rural internet coverage. (2) <em>Infrastructure/HR barrier:</em> High maintenance cost and shortage of skilled IT staff.",
+              "<strong>UN EGDI (E-Government Development Index):</strong> Measures digital readiness of <strong>193 UN member states</strong> using three equal scores: <strong>EGDI = 1/3 (OSI + TII + HCI)</strong>.",
+              "<strong>Components:</strong> <em>OSI</em> (Online Service Index), <em>TII</em> (Telecommunication Infrastructure Index), and <em>HCI</em> (Human Capital Index).",
+              "<strong>Sri Lanka Benchmark:</strong> In 2018, Sri Lanka ranked <strong>94th globally</strong> and was the <strong>leading country in South Asia</strong> (ahead of India at 96)."
+            ]
+          }
+        ]
+      },
+
+      // ---------------- PAGE 2 ----------------
+      {
+        id: 2,
+        lecture: "Lecture 2",
+        titleEn: "Managing E-Governance, 4 Pillars & SL Digital Stack",
+        titleSi: "විද්‍යුත් පාලනය කළමනාකරණය, කණු 4 සහ ශ්‍රී ලංකා පද්ධති",
+        scenarioEn: "A Sri Lankan Ministry wants to modernize its work to support the 2030 Digital Economy Blueprint. A survey shows 71% of officers use personal Gmail for official work, and 95% of Grama Niladharis lack gov.lk emails. Many staff fear losing their jobs and refuse to use new digital systems, while skilled IT staff leave for higher private salaries.",
+        scenarioSi: "ශ්‍රී ලංකාවේ අමාත්‍යාංශයක් 2030 ඩිජිටල් ආර්ථික සැලැස්මට අනුව නවීකරණය වෙන්න හදනවා. සමීක්ෂණයකින් පේනවා නිලධාරීන් 71%ක් පුද්ගලික ඊමේල් පාවිච්චි කරනවා, ග්‍රාම නිලධාරීන් 95%කට නිල gov.lk ඊමේල් නෑ. සේවකයෝ රැකියා නැතිවෙයි කියලා බයයි; IT දක්ෂයෝ පෞද්ගලික අංශයට යනවා. මේකෙන් Lecture 2 හි කණු 4 (I-G-R-S), LGN/LGC/SLUDI/NDX, Brain Drain සහ Estonia X-Road පරීක්ෂා කරනවා.",
+        questions: [
+          {
+            label: "a",
+            qEn: "Explain how the 4 Operational Pillars of E-Governance Management solve these problems.",
+            qSi: "විද්‍යුත් පාලන කළමනාකරණයේ කණු 4 (4 Operational Pillars) මගින් මෙම ගැටලු විසඳන ආකාරය පැහැදිලි කරන්න.",
+            howToWriteSi: "1. What: කණු 4 මතක ඉඟිය I-G-R-S. 2. Key Points: Infrastructure, Governance, Resources, Stakeholders යන 4ම අමාත්‍යාංශයේ ප්‍රශ්නවලට සම්බන්ධ කර ලියන්න.",
+            answerEn: [
+              "E-Governance management balances 4 Operational Pillars (<strong>I-G-R-S</strong>):",
+              "<strong>1. Infrastructure:</strong> Provides official <strong>gov.lk</strong> email, LGN 2.0, LGC 2.0, SLUDI, and NDX/LIFe so staff stop using personal Gmail.",
+              "<strong>2. Governance:</strong> Sets clear policies via <strong>ICTA</strong>, appoints <strong>Chief Digital Officers (CDOs)</strong>, and enforces <strong>PDPA 2022</strong>.",
+              "<strong>3. Resources:</strong> Solves IT staff brain drain through Digital Cadres, cloud OpEx budgets, and PPP models.",
+              "<strong>4. Stakeholders:</strong> Reduces staff fear through change management, training, and tri-lingual citizen support."
+            ]
+          },
+          {
+            label: "b",
+            qEn: "Describe the role of LGN 2.0, LGC 2.0, SLUDI, and NDX/LIFe in this modernization.",
+            qSi: "මෙම නවීකරණය සඳහා LGN 2.0, LGC 2.0, SLUDI සහ NDX/LIFe හි කාර්යභාරය විස්තර කරන්න.",
+            howToWriteSi: "1. What: මේවා ශ්‍රී ලංකා ඩිජිටල් යටිතල පහසුකම් කොඳුනාරටියයි. 2. Key Points: එකින් එකට අදාළ ඉලක්කම් සහ මූලධර්ම (860+ offices, Tier 3/Malabe, SSO, Once-Only) ලියන්න.",
+            answerEn: [
+              "<strong>LGN 2.0 (Lanka Government Network):</strong> High-speed fiber backbone connecting <strong>860+ public offices</strong> with secure encrypted voice/video and official email.",
+              "<strong>LGC 2.0 (Lanka Government Cloud):</strong> <strong>Tier 3 Ready</strong> cloud (OpenStack/Mesosphere) in Malabe + DR Zone 2 hosting 160+ tenants &amp; 400+ portals. Ensures <strong>National Data Sovereignty</strong>.",
+              "<strong>SLUDI (Sri Lanka Unique Digital ID):</strong> Biometric digital ID providing universal <strong>Single-Sign-On (SSO)</strong> and PDPA-compliant verification.",
+              "<strong>NDX &amp; LIFe:</strong> Open standards (LIFe) preventing vendor lock-in and API-driven data exchange (NDX) enabling the <strong>Once-Only Principle</strong>."
+            ]
+          },
+          {
+            label: "c",
+            qEn: "How can the Ministry solve staff resistance and IT brain drain?",
+            qSi: "රාජ්‍ය සේවකයන්ගේ වෙනස්වීමට ඇති විරෝධය (Resistance) සහ IT දක්ෂයින් ඉවත්ව යාම (Brain Drain) විසඳන්නේ කෙසේද?",
+            howToWriteSi: "1. Resistance: විරෝධයට හේතු කෙටියෙන් කියා SLIDA පුහුණු + Incentive Alignment ලියන්න. 2. Brain Drain: Digital Cadres, Academia pipelines, සහ PPP/BOT ආකෘති ලියන්න.",
+            answerEn: [
+              "<strong>Solving Staff Resistance:</strong> Address fear of job loss and low literacy via continuous capacity-building workshops at <strong>SLIDA</strong> and <strong>Incentive Alignment</strong> (linking promotions to digital adoption).",
+              "<strong>Solving IT Brain Drain:</strong> Close the public–private pay gap by creating specialized <strong>Digital Cadres</strong> (higher-tier tech roles), upskilling staff, and building <strong>Academia Pipelines</strong> (university GovTech internships).",
+              "<strong>Using PPP:</strong> Partner with private firms using <strong>BOT (Build-Operate-Transfer)</strong> models and telco partnerships for USSD/SMS services."
+            ]
+          },
+          {
+            label: "d",
+            qEn: "Compare Sri Lanka's LIFe/NDX architecture with Estonia's X-Road.",
+            qSi: "ශ්‍රී ලංකාවේ LIFe/NDX ව්‍යුහය එස්තෝනියාවේ X-Road සමඟ සංසන්දනය කරන්න.",
+            howToWriteSi: "1. What: දෙකම ආයතන අතර දත්ත හුවමාරු කරන පද්ධති. 2. Key Points: Architecture (Hybrid vs Decentralized P2P), Security/Law (MoUs vs Security Servers/KSI Blockchain/GDPR), Maturity සංසන්දනය කරන්න.",
+            answerEn: [
+              "<strong>Architecture:</strong> Sri Lanka's LIFe/NDX is a <strong>hybrid centralized hub</strong> managed by ICTA. Estonia's X-Road is a fully <strong>decentralized Peer-to-Peer (P2P)</strong> layer with no central database.",
+              "<strong>Security &amp; Audit:</strong> X-Road uses <strong>Security Servers</strong> at every agency and <strong>KSI Blockchain</strong> immutable audit logs (99% services online, 15+ years zero downtime).",
+              "<strong>Legal &amp; Stage:</strong> Sri Lanka uses inter-agency <strong>MoUs</strong> and is transitioning (keeping counters &amp; trilingual UI). Estonia enforces Once-Only by law under <strong>EU eIDAS &amp; GDPR</strong> (mature since 2001)."
+            ]
+          },
+          {
+            label: "e",
+            qEn: "State the 4 targets of Sri Lanka's 2030 Digital Economy Blueprint and 3 performance KPIs.",
+            qSi: "ශ්‍රී ලංකා 2030 ඩිජිටල් ආර්ථික සැලැස්මේ ඉලක්ක 4 සහ කාර්ය සාධනය මනින KPI 3 සඳහන් කරන්න.",
+            howToWriteSi: "1. Targets: $15B, $5B, 200,000, <1% යන ඉලක්කම් 4 හරියටම ලියන්න. 2. KPIs: EGDI, Turnaround Reduction, Digital Take-Up Rate විස්තර කරන්න.",
+            answerEn: [
+              "<strong>4 Targets of 2030 Blueprint:</strong> (1) <strong>$15 Billion</strong> digital economy (&gt;12% GDP), (2) <strong>$5 Billion</strong> digital exports, (3) <strong>200,000</strong> skilled digital workforce, (4) <strong>&lt;1% transaction cost</strong>.",
+              "<strong>3 Performance KPIs:</strong>",
+              "1. <strong>UN EGDI Index:</strong> Tracks infrastructure, human capital, and online services.",
+              "2. <strong>Turnaround Reduction:</strong> Measures faster service delivery time (e.g., fewer days for permits).",
+              "3. <strong>Digital Take-Up Rate:</strong> Ratio of citizens using online portals vs physical counters."
+            ]
+          }
+        ]
+      },
+
+      // ---------------- PAGE 3 ----------------
+      {
+        id: 3,
+        lecture: "Lecture 3 (Part 1)",
+        titleEn: "Ethics, ITIL, COBIT, ISO 20000 & Ethical Design",
+        titleSi: "ආචාර ධර්ම, ITIL, COBIT, ISO 20000 සහ සදාචාරාත්මක නිර්මාණය",
+        scenarioEn: "A state university launches an AI-based online scholarship portal on its campus network. Students face frequent Wi-Fi drops, and the AI system automatically rejects some students without giving a reason. Also, visually impaired students cannot read the website, and the portal asks for unnecessary family details.",
+        scenarioSi: "රාජ්‍ය විශ්වවිද්‍යාලයක් AI පදනම් කරගත් Online ශිෂ්‍යත්ව පෝටල් එකක් පටන් ගන්නවා. ළමයින්ට නිතර Wi-Fi බිඳවැටෙනවා, AI එක කිසිම හේතුවක් නොකියා සමහර අයදුම්පත් Reject කරනවා, ඇස් පෙනීම අඩු ළමයින්ට වෙබ් අඩවිය කියවන්න බෑ, සහ අනවශ්‍ය පවුලේ විස්තර අහනවා. මෙයින් Lecture 3 හි Law vs Ethics, ITIL/COBIT/ISO 20000, AI Transparency සහ දත්ත ආචාර ධර්ම 3 පරීක්ෂා කරනවා.",
+        questions: [
+          {
+            label: "a",
+            qEn: "Explain the difference between Law and Ethics in this scenario.",
+            qSi: "මෙම සිද්ධියට අදාළව නීතිය (Law) සහ ආචාර ධර්ම (Ethics) අතර වෙනස පැහැදිලි කරන්න.",
+            howToWriteSi: "1. What: Law (අනිවාර්ය නීති, දඩ/හිරේ) vs Ethics (සදාචාරාත්මක සාධාරණ බව, විශ්වාසය). 2. Example: ශිෂ්‍යත්ව පෝටල් එකේ ඇස් පෙනීම අඩු අයට පහසුකම් නැති වීම නීති කැඩීමක් නොවුණත් Unethical බව ලියන්න.",
+            answerEn: [
+              "<strong>Law:</strong> Mandatory standards enforced by courts that define minimum acceptable boundaries. Breaking the law leads to <strong>fines, liability, or imprisonment</strong>.",
+              "<strong>Ethics:</strong> Aspirational standards guiding fair and just moral behavior beyond the law. Breaking ethics leads to <strong>loss of public trust and social friction</strong>.",
+              "<strong>Scenario Example:</strong> Rejecting students without explanation or ignoring visually impaired users may not always send staff to jail, but it is <em>unethical</em> and destroys student trust."
+            ]
+          },
+          {
+            label: "b",
+            qEn: "Briefly explain how ITIL, COBIT, and ISO/IEC 20000 help manage IT services properly.",
+            qSi: "IT සේවා නිසි ලෙස කළමනාකරණය කිරීමට ITIL, COBIT සහ ISO/IEC 20000 උපකාරී වන ආකාරය කෙටියෙන් පැහැදිලි කරන්න.",
+            howToWriteSi: "1. ITIL: සේවා කළමනාකරණය + SVC ක්‍රියා 6 (Wi-Fi උදාහරණය). 2. COBIT: පාලනය (EDM) සහ කළමනාකරණය (APO, BAI, DSS, MEA) වෙන් කිරීම. 3. ISO 20000: ITSM සහතිකය සහ SMS.",
+            answerEn: [
+              "<strong>ITIL (IT Infrastructure Library):</strong> Manages IT services for value (incidents, changes, problems). Its <strong>6 Service Value Chain (SVC)</strong> activities (<em>Plan, Improve, Engage, Design &amp; Transition, Obtain/Build, Deliver &amp; Support</em>) can fix campus Wi-Fi drops.",
+              "<strong>COBIT (ISACA):</strong> Governs and controls enterprise IT by separating <strong>Governance (EDM: Evaluate, Direct, Monitor)</strong> from <strong>Management (APO, BAI, DSS, MEA)</strong>.",
+              "<strong>ISO/IEC 20000:</strong> International standard to certify IT Service Management (ITSM) using a <strong>Service Management System (SMS)</strong> covering policies, processes, resources, objectives, and documentation."
+            ]
+          },
+          {
+            label: "c",
+            qEn: "What are Algorithmic Transparency and Human-in-the-Loop Constraint? Why are they needed here?",
+            qSi: "Algorithmic Transparency සහ Human-in-the-Loop Constraint යනු මොනවාද? ඒවා මෙම AI ශිෂ්‍යත්ව පෝටල් එකට අවශ්‍ය ඇයි?",
+            howToWriteSi: "1. Algorithmic Transparency: AI එක Reject කළ හේතුව දැනගැනීමේ අයිතිය. 2. Human-in-the-Loop: වැදගත් තීරණවලට මිනිස් අධීක්ෂණය. 3. Example: ශිෂ්‍යත්වයක් අහිමි වීම ලොකු බලපෑමක් නිසා මේ දෙක අවශ්‍ය බව ලියන්න.",
+            answerEn: [
+              "<strong>Algorithmic Transparency:</strong> The right of citizens/students to know <em>why</em> an automated or AI system rejected their application.",
+              "<strong>Human-in-the-Loop Constraint:</strong> Requiring human administrative oversight before finalizing high-stakes decisions.",
+              "<strong>Why Needed Here:</strong> Losing a scholarship severely affects a student's education. The portal must clearly show rejection reasons and allow a human officer to review appeals."
+            ]
+          },
+          {
+            label: "d",
+            qEn: "Apply the 3 Ethical Data Management rules to fix the unnecessary data collection.",
+            qSi: "අනවශ්‍ය දත්ත රැස් කිරීම නිවැරදි කිරීම සඳහා ආචාර ධර්මීය දත්ත කළමනාකරණ රීති 3 යොදන්න.",
+            howToWriteSi: "1. Purpose Limitation, 2. Data Minimization, 3. Storage Limitation යන තුනම ශිෂ්‍යත්ව පෝටල් උදාහරණයට ගළපලා ලියන්න.",
+            answerEn: [
+              "<strong>1. Purpose Limitation:</strong> Use student financial data <em>only</em> for scholarship selection — never for unrelated marketing or tracking.",
+              "<strong>2. Data Minimization:</strong> Collect only the absolute minimum fields required (e.g., income &amp; GPA) and remove unnecessary family details.",
+              "<strong>3. Storage Limitation:</strong> Delete or anonymize applicant records once the legal retention period expires."
+            ]
+          },
+          {
+            label: "e",
+            qEn: "Suggest improvements using Ethical Infrastructure Design and the P-R-F-S-A Ethics Checklist.",
+            qSi: "Ethical Infrastructure Design (3) සහ P-R-F-S-A පිරික්සුම් ලැයිස්තුව භාවිතයෙන් වැඩිදියුණු කිරීම් යෝජනා කරන්න.",
+            howToWriteSi: "1. Ethical Design 3: Universal Design, Digital Inclusion, Green IT. 2. Checklist: P-R-F-S-A (Purpose, Rights, Fairness, Security, Accountability) කෙටියෙන් ලියන්න.",
+            answerEn: [
+              "<strong>Ethical Infrastructure Design:</strong> (1) <strong>Universal Design</strong> — add screen-reader support &amp; plain language for visually impaired students; (2) <strong>Digital Inclusion</strong> — keep assisted offline forms for low-connectivity students; (3) <strong>Green IT</strong> — use energy-efficient campus servers &amp; proper e-waste disposal.",
+              "<strong>P-R-F-S-A Ethics Checklist:</strong> Check <strong>P</strong>urpose (why each field?), <strong>R</strong>ights (error correction/help), <strong>F</strong>airness (disability/language access), <strong>S</strong>ecurity (backups/logs), and <strong>A</strong>ccountability (clear service owner)."
+            ]
+          }
+        ]
+      },
+
+      // ---------------- PAGE 4 ----------------
+      {
+        id: 4,
+        lecture: "Lecture 3 (Part 2)",
+        titleEn: "Sri Lankan ICT Laws, DDoS, RTI & PDPA vs GDPR",
+        titleSi: "ශ්‍රී ලංකා ICT නීති 4, DDoS, RTI සහ PDPA vs GDPR",
+        scenarioEn: "A Sri Lankan government welfare portal suffers a DDoS attack and hackers steal citizen records. The agency also hosts citizen data on an overseas cloud server. After the attack, a citizen requests project spending details and asks the agency to delete all their tax and personal records completely.",
+        scenarioSi: "ශ්‍රී ලංකා රජයේ සහනාධාර පෝටල් එකකට DDoS ප්‍රහාරයක් එල්ල වෙලා පුරවැසි දත්ත සොරකම් වෙනවා. මේ ආයතනය දත්ත ගබඩා කරන්නේ විදේශීය Cloud එකක. ප්‍රහාරයෙන් පසු පුරවැසියෙක් ව්‍යාපෘති වියදම් විස්තර ඉල්ලනවා, ඒ වගේම තමන්ගේ සියලුම බදු හා පුද්ගලික වාර්තා මකන්න කියනවා. මෙයින් SL Laws 4, Civil vs Criminal, GDPR Art. 17 සහ PDPA vs GDPR පරීක්ෂා කරනවා.",
+        questions: [
+          {
+            label: "a",
+            qEn: "Is a DDoS attack a Civil or Criminal offence? Differentiate Civil vs Criminal law and Private vs Public law.",
+            qSi: "DDoS ප්‍රහාරයක් සිවිල් ද අපරාධ වරදක් ද? Civil vs Criminal සහ Private vs Public නීති වෙන් කර දක්වන්න.",
+            howToWriteSi: "1. Direct Answer: DDoS යනු CCA යටතේ Criminal offence එකක් (හැබැයි Civil වන්දිත් ඉල්ලිය හැක). 2. Key Points: Civil (Plaintiff/Defendant, වන්දි) vs Criminal (State/Accused, දඬුවම්) සහ Private vs Public ලියන්න.",
+            answerEn: [
+              "<strong>DDoS Status:</strong> A DDoS attack is a <strong>Criminal offence</strong> under Sri Lanka's Computer Crimes Act No. 24 of 2007 (victims may also file civil cases for financial damages).",
+              "<strong>Civil vs Criminal Law:</strong> <em>Civil law</em> is filed by an individual (Plaintiff vs Defendant) in civil court for <strong>financial compensation</strong>. <em>Criminal law</em> is filed by the state (Complainant vs Accused) in criminal court to <strong>punish the wrongdoer</strong>.",
+              "<strong>Private vs Public Law:</strong> <em>Private law</em> governs individual/business relations (family, commercial, labor). <em>Public law</em> governs government agencies and citizen relations (criminal, administrative, constitutional)."
+            ]
+          },
+          {
+            label: "b",
+            qEn: "Name the 4 key Sri Lankan ICT Laws and explain how Sri Lanka CERT|CC helps after this attack.",
+            qSi: "ශ්‍රී ලංකාවේ ප්‍රධාන ICT නීති 4 නම් කර, මෙම ප්‍රහාරයෙන් පසු Sri Lanka CERT|CC උදව් වන ආකාරය පැහැදිලි කරන්න.",
+            howToWriteSi: "1. 4 Laws (අවුරුදු සහ අංක එක්ක): ETA 2006, CCA 2007, RTI 2016, PDPA 2022. 2. CERT|CC: ප්‍රතිපත්ති, Vulnerability assessment, Incident response, පොලීසිය සමඟ කටයුතු කිරීම.",
+            answerEn: [
+              "<strong>1. ETA No. 19 of 2006:</strong> Gives legal validity to electronic records and digital signatures.",
+              "<strong>2. CCA No. 24 of 2007:</strong> Criminalizes hacking, DDoS, data tampering, and gives severe penalties for attacking <strong>'Specified Systems'</strong>.",
+              "<strong>3. RTI No. 12 of 2016:</strong> Gives citizens legal access to public spending/records and promotes proactive disclosure.",
+              "<strong>4. PDPA No. 9 of 2022 (+ Amendment 2025):</strong> Establishes <strong>DPA</strong>, classifies ministries as Data Controllers, and protects personal data.",
+              "<strong>Sri Lanka CERT|CC Role:</strong> Coordinates incident response, runs portal vulnerability assessments, formulates security policies, and partners with the <strong>Police Cyber Crime Division</strong>."
+            ]
+          },
+          {
+            label: "c",
+            qEn: "Can the agency delete ALL the citizen's official records under GDPR Article 17? What cross-border cloud checks are needed?",
+            qSi: "GDPR Article 17 යටතේ පුරවැසියාගේ සියලුම නිල වාර්තා මකා දැමිය හැකිද? විදේශීය Cloud භාවිතයේදී පරීක්ෂා කළ යුතු දේ මොනවාද?",
+            howToWriteSi: "1. Article 17: Right to Erasure / Right to Be Forgotten නිරපේක්ෂ නැති බව (NOT absolute) සහ පියවර 3 ලියන්න. 2. Cross-Border Checks: Controller/Processor, SL & foreign law, encryption/subcontractors, GDPR ඉබේම අදාළ නොවන බව.",
+            answerEn: [
+              "<strong>No — Right to Erasure (GDPR Art. 17 / Right to Be Forgotten) is NOT absolute.</strong> The agency must: (1) receive the request, (2) do a legal assessment, and (3) delete eligible data while <strong>retaining records legally required to keep</strong> (like tax records).",
+              "<strong>Cross-Border Cloud Checks:</strong> Identify Data Controller &amp; Processor; check Sri Lankan PDPA &amp; foreign transfer laws; audit encryption, subcontractors, backups, and deletion rules; never assume GDPR automatically applies in Sri Lanka."
+            ]
+          },
+          {
+            label: "d",
+            qEn: "Compare Sri Lanka PDPA (2022) vs EU GDPR (2016).",
+            qSi: "ශ්‍රී ලංකා PDPA (2022) සහ EU GDPR (2016) අතර ප්‍රධාන වෙනස්කම් 4ක් සංසන්දනය කරන්න.",
+            howToWriteSi: "කරුණු 4 කෙලින්ම ලියන්න: 1. Regulator (DPA vs EDPB), 2. Objective, 3. DPO (දෙකේම අනිවාර්යයි), 4. Max Fine (LKR 10M vs €20M).",
+            answerEn: [
+              "<strong>1. Regulator:</strong> SL PDPA → <strong>Data Protection Authority (DPA)</strong> | EU GDPR → <strong>European Data Protection Board (EDPB)</strong>.",
+              "<strong>2. Primary Objective:</strong> SL PDPA balances privacy while <em>enabling Sri Lanka's digital economy</em>. EU GDPR focuses primarily on privacy as a <em>fundamental human right</em>.",
+              "<strong>3. Data Protection Officer (DPO):</strong> Mandatory for state institutions under <strong>both</strong> laws.",
+              "<strong>4. Maximum Fine:</strong> SL PDPA → <strong>LKR 10 Million</strong> | EU GDPR → <strong>€20 Million</strong>."
+            ]
+          },
+          {
+            label: "e",
+            qEn: "Identify 3 ethical risks in this benefit portal and mention one lesson from Cambridge Analytica or future risks.",
+            qSi: "මෙම සහනාධාර පෝටල් එකේ ආචාර ධර්මීය අවදානම් 3ක් හඳුනාගෙන, Cambridge Analytica හෝ අනාගත අවදානම් ගැන සඳහන් කරන්න.",
+            howToWriteSi: "1. 3 Risks: Privacy, Fairness, Integrity (+ Function Creep). 2. Lesson/Future: Cambridge Analytica (දත්ත අනිසි භාවිතය → දැඩි නීති/3rd-party audits) හෝ GenAI Bias / Quantum Security.",
+            answerEn: [
+              "<strong>3 Portal Ethical Risks:</strong> (1) <em>Privacy / Function Creep</em> (collecting excess data or repurposing welfare DBs for citizen tracking → use PDPA minimization + RBAC); (2) <em>Fairness</em> (excluding citizens without smartphones → keep assisted counters); (3) <em>Integrity</em> (unlogged staff edits → use immutable audit logs).",
+              "<strong>Cambridge Analytica Lesson:</strong> Commercial data misuse can manipulate democracy, which accelerated strict global privacy laws and independent 3rd-party IT audits.",
+              "<strong>Future Horizons:</strong> <em>Generative AI Bias</em> (hallucinated legal advice) and <em>Quantum Security</em> (Post-Quantum Cryptography)."
+            ]
+          }
+        ]
+      },
+
+      // ---------------- PAGE 5 ----------------
+      {
+        id: 5,
+        lecture: "Lecture 4",
+        titleEn: "Intellectual Property Rights (IPR) in E-Governance",
+        titleSi: "විද්‍යුත් පාලනයේ බුද්ධිමය දේපළ අයිතිවාසිකම් (IPR)",
+        scenarioEn: "A government agency builds an e-Procurement tender portal and a digital archive for Sri Lankan traditional Ayurvedic medicine. Scammers create a fake website using the agency's logo and domain name. Meanwhile, a private vendor wants to sell expensive closed-source software, and companies worry their secret tender prices might leak.",
+        scenarioSi: "රාජ්‍ය ආයතනයක් Online ටෙන්ඩර් (e-Procurement) පෝටල් එකක් සහ දේශීය ආයුර්වේද දැනුම රැකගන්න ඩිජිටල් ලේඛනාගාරයක් හදනවා. වංචනිකයෝ ආයතනයේ Logo එකයි Domain එකයි දාලා ව්‍යාජ වෙබ් අඩවියක් හදනවා. ඒ අතර පෞද්ගලික සමාගමක් මිල අධික Closed-source මෘදුකාංගයක් විකුණන්න හදනවා, ටෙන්ඩර් දාන අය රහස් මිල ගණන් පිටවෙයි කියලා බයයි. මෙයින් Lecture 4 හි IP කණු 4, G2G/G2C/G2B, OSS vs Proprietary සහ IP ආර්ථික දත්ත පරීක්ෂා කරනවා.",
+        questions: [
+          {
+            label: "a",
+            qEn: "Explain the 4 Pillars of IP using this scenario.",
+            qSi: "මෙම සිද්ධිය උදාහරණයට ගෙන බුද්ධිමය දේපළෙහි කණු 4 (4 Pillars of IP) පැහැදිලි කරන්න.",
+            howToWriteSi: "1. Patents (TKDL / Prior Art), 2. Copyrights (Source code/Portals), 3. Trademarks (Spoofing/Domain squatting), 4. Trade Secrets (Tender workflows/Security algorithms) පිළිවෙළට ලියන්න.",
+            answerEn: [
+              "<strong>1. Patents:</strong> Protects inventions &amp; tech. Databases like <strong>TKDL</strong> establish <em>prior art</em> for Ayurvedic medicine to stop invalid foreign patents.",
+              "<strong>2. Copyrights:</strong> Protects source code, web portal designs, databases, and digital docs of the tender portal.",
+              "<strong>3. Trademarks:</strong> Protects official logos, trust marks, and <code>.gov</code> domain names against <strong>domain squatting and spoofing</strong> by scammers.",
+              "<strong>4. Trade Secrets:</strong> Protects confidential back-office workflows, security algorithms, and secret corporate tender bids."
+            ]
+          },
+          {
+            label: "b",
+            qEn: "Explain how IPR affects the 3 spheres: G2G, G2C, and G2B.",
+            qSi: "G2G, G2C සහ G2B යන ක්ෂේත්‍ර 3 තුළ IPR බලපාන ආකාරය පැහැදිලි කරන්න.",
+            howToWriteSi: "එක් එක් ක්ෂේත්‍රයට අදාළ කරුණු 2–3 බැගින් ලියන්න: G2G (Data ownership, BPR), G2C (ID, RTI, Privacy), G2B (E-Procurement, Digital signatures, Trade secret safety).",
+            answerEn: [
+              "<strong>G2G (Government to Government):</strong> Defines institutional data ownership &amp; control, regulates inter-agency data sharing, and guides <strong>BPR</strong> to modernize legacy systems.",
+              "<strong>G2C (Government to Citizen):</strong> Protects citizen identity/smart card data, enables <strong>RTI</strong> electronic disclosure, and enforces privacy against illegal surveillance.",
+              "<strong>G2B (Government to Business):</strong> Ensures transparent <strong>e-Procurement &amp; tenders</strong>, authorizes legally binding <strong>digital signatures</strong>, and protects corporate <strong>trade secrets</strong> in tender submissions."
+            ]
+          },
+          {
+            label: "c",
+            qEn: "Compare Proprietary Software vs Open Source Software (OSS). Which should the agency pick?",
+            qSi: "Proprietary Software සහ Open Source Software (OSS) සංසන්දනය කරන්න. මෙම ආයතනය තෝරා ගත යුත්තේ කුමක්ද?",
+            howToWriteSi: "1. Proprietary අවාසි 3 (Vendor lock-in, Closed code, High cost). 2. OSS වාසි 3 (Interoperability, Transparency, Cost-effective). 3. Recommendation: OSS තෝරා ගත යුතු බව කියන්න.",
+            answerEn: [
+              "<strong>Proprietary Software:</strong> Causes <strong>vendor lock-in</strong>, has <strong>closed source code</strong> (limiting security audits), and incurs <strong>high licensing costs</strong>.",
+              "<strong>Open Source Software (OSS):</strong> Offers <strong>interoperability</strong> across agencies, <strong>transparency</strong> (publicly verifiable code), and is <strong>cost-effective</strong>.",
+              "<strong>Recommendation:</strong> The agency should choose <strong>OSS</strong> to save public funds, allow security auditing, and avoid vendor lock-in."
+            ]
+          },
+          {
+            label: "d",
+            qEn: "How do digital archives safeguard Traditional Knowledge, and what is Open Government Data (OGD)?",
+            qSi: "ඩිජිටල් ලේඛනාගාර මගින් සාම්ප්‍රදායික දැනුම (Traditional Knowledge) රැකගන්නේ කෙසේද? Open Government Data (OGD) යනු කුමක්ද?",
+            howToWriteSi: "1. TK: Bio-piracy වැළැක්වීම, Community ownership. 2. OGD: Standardized licenses, Economic growth/innovation, Sensitive data misuse වැළැක්වීම.",
+            answerEn: [
+              "<strong>Safeguarding Traditional Knowledge (TK):</strong> Digital archives securely document indigenous know-how (Ayurveda), preventing <strong>bio-piracy</strong> and unauthorized commercial patents while creating legal community ownership shields.",
+              "<strong>Open Government Data (OGD):</strong> Releasing public sector datasets under <strong>standardized licenses</strong> to foster <strong>economic growth and innovation</strong>, while managing IP/privacy rights to prevent misuse of sensitive attributes."
+            ]
+          },
+          {
+            label: "e",
+            qEn: "List the 3 IP risks in digital government and state 3 macroeconomic IP facts.",
+            qSi: "ඩිජිටල් රජයේ IP අවදානම් 3 ලැයිස්තුගත කර, IP හි ආර්ථික වැදගත්කම පෙන්වන කරුණු 3ක් සඳහන් කරන්න.",
+            howToWriteSi: "1. Risks 3: Data commercialization, Complex patent landscapes, Cybersecurity threats. 2. Economic Facts: 80% enterprise value, $300B+ market, >50% VC funding, 5-Leg model.",
+            answerEn: [
+              "<strong>3 IP Risks:</strong> (1) <em>Data commercialization</em> (unauthorized corporate exploitation of public DBs), (2) <em>Complex patent landscapes</em> (e.g., smart city tech), (3) <em>Cybersecurity threats</em> (breach of cloud algorithms).",
+              "<strong>Macroeconomic IP Facts:</strong>",
+              "• Intangible IP drives up to <strong>80% of modern enterprise value</strong>.",
+              "• Global IP licensing market generates <strong>$300 Billion+ annually</strong>.",
+              "• Strong IP portfolios increase startup VC funding probability by <strong>over 50%</strong> (and the <strong>5-Leg model</strong> turns indigenous folklore into export royalties)."
+            ]
+          }
+        ]
+      },
+
+      // ---------------- PAGE 6 ----------------
+      {
+        id: 6,
+        lecture: "Lecture 5 (Part 1)",
+        titleEn: "IT Policy Concepts, Document Types & Law Mapping",
+        titleSi: "IT ප්‍රතිපත්ති මූලික සංකල්ප, ලේඛන වර්ග 4 සහ නීති සම්බන්ධය",
+        scenarioEn: "A private higher education institute starts a new online LMS. Some lecturers share login passwords with colleagues, students log in from public internet cafes, and staff download student records onto personal laptops and install unlicensed software. The institute has no written IT rules.",
+        scenarioSi: "පෞද්ගලික උසස් අධ්‍යාපන ආයතනයක් අලුත් LMS එකක් පටන් ගන්නවා. සමහර කථිකාචාර්යවරු Password බෙදාගන්නවා, ළමයි පොදු Internet Cafe වලින් ලොග් වෙනවා, සේවකයෝ ශිෂ්‍ය දත්ත පුද්ගලික ලැප්ටොප්වලට Download කරලා බලපත්‍ර නැති Software දානවා. මේකෙන් Lecture 5 හි IT Policy අවශ්‍යතා 6 (C-S-A-L-C-T), ලේඛන වර්ග 4, නීති සම්බන්ධය සහ ශක්තිමත් නීති ලිවීම පරීක්ෂා කරනවා.",
+        questions: [
+          {
+            label: "a",
+            qEn: "Define an IT Policy and list the 6 reasons organizations need IT policies.",
+            qSi: "IT ප්‍රතිපත්තියක් (IT Policy) අර්ථ දක්වා ආයතනයකට එය අවශ්‍ය වන හේතු 6 ලැයිස්තුගත කරන්න.",
+            howToWriteSi: "1. What: HW, SW, Networks, Data පාලනය කරන විධිමත් නීති පද්ධතිය (Clear, approved, communicated, enforceable). 2. 6 Reasons: C-S-A-L-C-T කෙටි මතකය යොදා ලියන්න.",
+            answerEn: [
+              "<strong>IT Policy:</strong> A formal set of rules, guidelines, and procedures governing the use, management, and protection of IT assets (hardware, software, networks, data). It must be <em>clear, approved, communicated, and enforceable</em>.",
+              "<strong>6 Reasons (C-S-A-L-C-T):</strong>",
+              "1. <strong>Consistency</strong> (same expectations) • 2. <strong>Security</strong> (reduces risks) • 3. <strong>Accountability</strong> (clear responsibility) • 4. <strong>Legal compliance</strong> (supports laws) • 5. <strong>Continuity</strong> (services survive disruption) • 6. <strong>Trust</strong> (responsible handling)."
+            ]
+          },
+          {
+            label: "b",
+            qEn: "Differentiate Policy, Standard, Procedure, and Guideline with one LMS example for each.",
+            qSi: "Policy, Standard, Procedure සහ Guideline අතර වෙනස LMS උදාහරණය බැගින් දී පැහැදිලි කරන්න.",
+            howToWriteSi: "Memory Tip එක අමතක කරන්න එපා: Policy = Rule, Standard = Minimum requirement, Procedure = Steps, Guideline = Advice.",
+            answerEn: [
+              "<strong>1. Policy (Rule — What is required?):</strong> Only authorized users may access LMS student records.",
+              "<strong>2. Standard (Minimum requirement):</strong> LMS passwords must be at least 12 characters with numbers and symbols.",
+              "<strong>3. Procedure (Steps — How to do it?):</strong> Step-by-step instructions to create, approve, and disable an LMS account.",
+              "<strong>4. Guideline (Advice — Recommended):</strong> Suggestions to log out after using public computers and use a password manager."
+            ]
+          },
+          {
+            label: "c",
+            qEn: "Name the 4 Common Organizational IT Policy Categories and pick 3 policies needed for this LMS.",
+            qSi: "පොදු ආයතනික IT ප්‍රතිපත්ති කාණ්ඩ 4 නම් කර, මෙම LMS එකට අවශ්‍ය ප්‍රතිපත්ති 3ක් තෝරන්න.",
+            howToWriteSi: "1. Categories 4: Security & Access, Data & Info, Operations & Productivity, Governance & Compliance. 2. 3 Policies: Access Control, Data Privacy, Acceptable Use (හෝ BYOD / Approved Software).",
+            answerEn: [
+              "<strong>4 Policy Categories:</strong> (1) <em>Security &amp; Access</em>, (2) <em>Data &amp; Information</em>, (3) <em>Operations &amp; Productivity</em>, (4) <em>Governance &amp; Compliance</em>.",
+              "<strong>3 Policies Needed for this LMS:</strong>",
+              "1. <strong>Access Control / Password Policy:</strong> Stops password sharing and requires individual accounts + MFA.",
+              "2. <strong>Data Privacy &amp; BYOD Policy:</strong> Stops downloading student records to personal laptops.",
+              "3. <strong>Acceptable Use (AUP) / Approved Technology Policy:</strong> Prohibits installing unlicensed software."
+            ]
+          },
+          {
+            label: "d",
+            qEn: "Map the LMS issues to Sri Lankan IT Laws and explain the Golden Rule of Policy vs Law.",
+            qSi: "මෙම LMS ගැටලු ශ්‍රී ලංකා IT නීතිවලට සම්බන්ධ කර, නීතිය හා ප්‍රතිපත්තිය පිළිබඳ රන් රීතිය පැහැදිලි කරන්න.",
+            howToWriteSi: "1. Golden Rule: අභ්‍යන්තර Policy එකකට නීතියෙන් තහනම් දේකට අවසර දෙන්න බෑ. 2. Mapping: PDPA 2022, CCA 2007, IP Act 2003, ETA 2006 ගළපලා ලියන්න.",
+            answerEn: [
+              "<strong>Golden Rule:</strong> An IT Policy is a <em>subsidiary instrument of IT law</em>. <strong>An internal policy cannot permit what the law prohibits.</strong>",
+              "<strong>Sri Lankan Law Mapping:</strong>",
+              "• Student Data Privacy → <strong>PDPA No. 9 of 2022 (+ Amendment No. 22 of 2025)</strong>",
+              "• Password Sharing / Unauthorized Access → <strong>Computer Crimes Act (CCA) No. 24 of 2007</strong>",
+              "• Unlicensed Software → <strong>Intellectual Property Act No. 36 of 2003</strong>",
+              "• Electronic Records / Approvals → <strong>Electronic Transactions Act (ETA) No. 19 of 2006</strong>"
+            ]
+          },
+          {
+            label: "e",
+            qEn: "Write 4 practical LMS policy statements (using must/must not) and list the 5 qualities of a strong policy statement.",
+            qSi: "must/must not භාවිතයෙන් ප්‍රායෝගික LMS නීති 4ක් ලියා, ශක්තිමත් ප්‍රතිපත්ති ප්‍රකාශනයක ලක්ෂණ 5 නම් කරන්න.",
+            howToWriteSi: "1. 4 Statements: Accounts, Passwords, Student data, Incidents ගැන must/must not දාලා ලියන්න. 2. 5 Qualities: Clear, Specific, Relevant, Assignable, Checkable.",
+            answerEn: [
+              "<strong>4 Practical LMS Policy Statements:</strong>",
+              "1. Each user <strong>must</strong> access the LMS using their own approved account.",
+              "2. Lecturers and students <strong>must not</strong> share passwords or authentication codes.",
+              "3. Staff <strong>must not</strong> download confidential student records to personal devices without formal authorization.",
+              "4. Suspected account compromise <strong>must</strong> be reported promptly to the IT service desk.",
+              "<strong>5 Qualities of a Strong Statement:</strong> <strong>Clear, Specific, Relevant, Assignable, and Checkable</strong>."
+            ]
+          }
+        ]
+      },
+
+      // ---------------- PAGE 7 ----------------
+      {
+        id: 7,
+        lecture: "Lecture 5 (Part 2)",
+        titleEn: "IT Policy Development Lifecycle & Policy Structure",
+        titleSi: "IT ප්‍රතිපත්ති සැකසීමේ පියවර 7 සහ ලේඛන කොටස් 10",
+        scenarioEn: "A Sri Lankan company allows employees to use personal smartphones for work (BYOD) and staff started pasting confidential client files into public AI chatbots. Management wants the IT team to design and roll out a formal BYOD & AI Use Policy from scratch so that it is legally safe and actually followed.",
+        scenarioSi: "ලංකාවේ සමාගමක් සේවකයන්ට පුද්ගලික ෆෝන් වැඩට පාවිච්චි කරන්න (BYOD) ඉඩ දීලා තියෙනවා, ඒ අතර සේවකයෝ රහසිගත Client දත්ත පොදු AI Chatbots වලට Paste කරන්න පටන් අරන්. කළමනාකාරිත්වයට ඕනේ මුල ඉඳන්ම BYOD සහ AI Use Policy එකක් හදලා හරියට ක්‍රියාත්මක කරන්න. මෙයින් Governance Hierarchy, පියවර 7 Lifecycle (R-R-O-D-R-C-M), Objectives, KPIs සහ ලේඛන කොටස් 10 පරීක්ෂා කරනවා.",
+        questions: [
+          {
+            label: "a",
+            qEn: "Explain the hierarchy: IT Governance → IT Policies → Daily Practice using this BYOD/AI scenario.",
+            qSi: "මෙම BYOD/AI සිද්ධිය උදාහරණයට ගෙන IT Governance → IT Policies → Daily Practice ධූරාවලිය පැහැදිලි කරන්න.",
+            howToWriteSi: "1. Governance: දිශානතිය/වගවීම. 2. Policies: නීති/වගකීම්. 3. Daily Practice: Standards/Procedures/Evidence — AI/BYOD උදාහරණයට සම්බන්ධ කර ලියන්න.",
+            answerEn: [
+              "<strong>1. IT Governance (Direction &amp; Accountability):</strong> Board/management decides that client data must be protected from AI leaks and personal device loss.",
+              "<strong>2. IT Policies (Rules &amp; Responsibilities):</strong> Translates direction into formal BYOD &amp; AI Use Policy rules (e.g., 'Staff must not paste client data into unapproved AI tools').",
+              "<strong>3. Daily Practice (Standards, Procedures, Evidence):</strong> Applying MDM phone locks, staff training procedures, and audit logs to prove compliance."
+            ]
+          },
+          {
+            label: "b",
+            qEn: "Outline the 7-Step IT Policy Development Lifecycle step by step for this company.",
+            qSi: "මෙම සමාගම සඳහා IT ප්‍රතිපත්ති සැකසීමේ පියවර 7 (7-Step Lifecycle) පිළිවෙළට දක්වන්න.",
+            howToWriteSi: "Memory Hook: R-R-O-D-R-C-M පිළිවෙළට පියවර 7ම කෙටි විස්තරය බැගින් ලියන්න.",
+            answerEn: [
+              "<strong>1. Identify Requirements:</strong> Map company mission, BYOD devices, AI tools used, and scope.",
+              "<strong>2. Identify Risks &amp; Legal Obligations:</strong> Check data leak risks and Sri Lankan PDPA/IP laws.",
+              "<strong>3. Define Clear Policy Objectives:</strong> Set specific, measurable outcomes.",
+              "<strong>4. Develop Practical Policy Rules:</strong> Write clear must/must not rules and exception approvals.",
+              "<strong>5. Review and Approve:</strong> Get technical, legal, HR, and management sign-off.",
+              "<strong>6. Communicate and Implement:</strong> Publish in plain language, train staff, collect acknowledgements.",
+              "<strong>7. Monitor, Audit and Review:</strong> Track compliance, audit controls, and update when laws/AI tech change."
+            ]
+          },
+          {
+            label: "c",
+            qEn: "Give an example of a Weak Policy Objective vs a Strong Policy Objective for AI/BYOD usage.",
+            qSi: "AI/BYOD භාවිතය සඳහා දුර්වල අරමුණකට (Weak) සහ ශක්තිමත් අරමුණකට (Strong) උදාහරණය බැගින් දෙන්න.",
+            howToWriteSi: "1. Weak: පොදු, මනින්න බැරි වාක්‍යයක්. 2. Strong: නිශ්චිත, අවදානමට අදාළ, මැනිය හැකි වාක්‍යයක් ලියන්න.",
+            answerEn: [
+              "<strong>Weak Objective:</strong> <em>'Improve AI and smartphone security.'</em> (Too broad — impossible to measure or check).",
+              "<strong>Strong Objective:</strong> <em>'Ensure confidential client data is never entered into unapproved public AI tools and is accessed only on encrypted, MDM-enrolled BYOD devices.'</em> (Specific, relevant to risk, and measurable)."
+            ]
+          },
+          {
+            label: "d",
+            qEn: "Explain the roles of Management, IT/Security, and Legal/HR during Step 5 (Review & Approve), and list 3 KPIs for Step 7.",
+            qSi: "පියවර 5 දී Management, IT/Security සහ Legal/HR කාර්යභාරය පැහැදිලි කර, පියවර 7 සඳහා KPI 3ක් ලියන්න.",
+            howToWriteSi: "1. Roles 3: Management (අනුමැතිය/සම්පත්), IT/Security (තාක්ෂණික පාලන), Legal/HR (නීතිමය හා සාධාරණ බව). 2. KPIs 3: පුහුණු %, Access reviews %, Incidents/Overdue reviews.",
+            answerEn: [
+              "<strong>Step 5 Roles:</strong> <strong>Management</strong> sets direction, approves policy, and provides budget; <strong>IT/Security</strong> drafts technical controls and supports rollout; <strong>Legal/HR/Users</strong> verify legal compliance, employment fairness, and clarity.",
+              "<strong>3 KPIs for Step 7 (Monitor, Audit &amp; Review):</strong> (1) <strong>% of staff trained</strong> on BYOD/AI rules, (2) <strong>% of access/device reviews completed</strong>, (3) <strong>Number of AI/BYOD policy incidents</strong> or overdue policy reviews."
+            ]
+          },
+          {
+            label: "e",
+            qEn: "List the 10 essential sections that must be included in the final Policy Document.",
+            qSi: "අවසාන ප්‍රතිපත්ති ලේඛනයේ (Policy Document) අනිවාර්යයෙන් අඩංගු විය යුතු කොටස් 10 ලැයිස්තුගත කරන්න.",
+            howToWriteSi: "Header (1–3), Body (4–7), Governance (8–10) කියලා කාණ්ඩ 3කට මතක තියාගෙන අංක 1 සිට 10 දක්වා ලියන්න.",
+            answerEn: [
+              "1. <strong>Policy title &amp; reference number</strong> • 2. <strong>Version &amp; effective date</strong> • 3. <strong>Policy owner &amp; approval authority</strong>",
+              "4. <strong>Purpose &amp; scope</strong> • 5. <strong>Policy objectives</strong> • 6. <strong>Policy statements / rules</strong> • 7. <strong>Roles &amp; responsibilities</strong>",
+              "8. <strong>Compliance &amp; monitoring</strong> • 9. <strong>Violations &amp; consequences</strong> • 10. <strong>Review date &amp; approval record</strong>."
+            ]
+          }
+        ]
+      },
+
+      // ---------------- PAGE 8 ----------------
+      {
+        id: 8,
+        lecture: "Lecture 6",
+        titleEn: "IT & IT Security Auditing",
+        titleSi: "තොරතුරු තාක්ෂණ සහ ආරක්ෂක විගණනය (IT Auditing)",
+        scenarioEn: "An IT auditor inspects a college LMS and finds four issues: (1) a lecturer still sees records of a course they stopped teaching last year, (2) IT takes backups but has never tested restoring them, (3) two former employees still have active accounts, and (4) staff say they never saw the IT policy.",
+        scenarioSi: "IT විගණකවරයෙක් විද්‍යාලයක LMS එක පරීක්ෂා කරද්දී ගැටලු 4ක් දකිනවා: (1) පරණ කෝස්වල ශිෂ්‍ය දත්ත තාම කථිකාචාර්යවරයෙක්ට පේනවා, (2) Backups ගත්තට Restore කරලා පරීක්ෂා කරලා නෑ, (3) අයින් වුණ සේවකයෝ දෙන්නෙක්ගේ ගිණුම් තාම Active, (4) කාර්ය මණ්ඩලය IT Policy එක දැකලා නෑ. මෙයින් Lecture 6 හි IT vs IS Audit, පියවර 9, D-I-O-S-T සාක්ෂි සහ Audit Findings ලිවීම පරීක්ෂා කරනවා.",
+        questions: [
+          {
+            label: "a",
+            qEn: "What is an IT Audit? Explain the golden rule and list the 5 reasons organizations conduct IT audits.",
+            qSi: "IT විගණනයක් යනු කුමක්ද? එහි රන් රීතිය පැහැදිලි කර IT විගණන සිදු කරන හේතු 5 ලැයිස්තුගත කරන්න.",
+            howToWriteSi: "1. What: Infrastructure, policies, operations, controls ක්‍රමානුකූලව ඇගයීම. 2. Golden Rule: Evidence, not assumptions. 3. 5 Reasons: Protect assets, Manage risk, Support compliance, Improve operations, Provide assurance.",
+            answerEn: [
+              "<strong>IT Audit:</strong> A systematic examination and evaluation of an organization's IT infrastructure, policies, operations, and internal controls.",
+              "<strong>Golden Rule:</strong> An audit must be based on <strong>evidence, not assumptions</strong> (verify logs/records, do not just trust verbal claims).",
+              "<strong>5 Reasons:</strong> (1) <strong>Protect assets</strong>, (2) <strong>Manage risk</strong>, (3) <strong>Support compliance</strong>, (4) <strong>Improve operations</strong>, (5) <strong>Provide assurance</strong> to management."
+            ]
+          },
+          {
+            label: "b",
+            qEn: "Differentiate IT Audit vs IS Audit, and briefly contrast with Financial Audit & Cybersecurity Assessment.",
+            qSi: "IT Audit සහ IS Audit අතර වෙනස පැහැදිලි කර, Financial Audit සහ Cybersecurity Assessment සමඟ කෙටියෙන් සංසන්දනය කරන්න.",
+            howToWriteSi: "1. IT Audit = TECHNOLOGY (Servers/Networks/Firewalls/Backups). 2. IS Audit = INFORMATION (CIA Triad/App controls/Input-Output). 3. Financial (මූල්‍ය වාර්තා) & Cybersecurity Assessment (තාක්ෂණික දුර්වලතා).",
+            answerEn: [
+              "<strong>IT Audit (Technology Focus):</strong> Examines networks, servers, firewalls, backups, user access, and IT policies. Asks: <em>'Is our technology environment secure and well controlled?'</em>",
+              "<strong>IS Audit (Information Focus):</strong> Examines data <strong>CIA (Confidentiality, Integrity, Availability)</strong>, application controls, input/output validation, and transaction logs. Asks: <em>'Is our information accurate and properly processed?'</em>",
+              "<strong>Financial Audit vs Cybersecurity Assessment:</strong> Financial audit checks financial statements; Cybersecurity assessment tests technical vulnerabilities/exploitability (IT audit is broader than a vulnerability scan)."
+            ]
+          },
+          {
+            label: "c",
+            qEn: "Compare Internal Audit vs External Audit, and mention 4 of the 8 IT Audit Areas examined here.",
+            qSi: "Internal Audit සහ External Audit සංසන්දනය කර, මෙහිදී පරීක්ෂා කළ IT විගණන ක්ෂේත්‍ර 8න් 4ක් සඳහන් කරන්න.",
+            howToWriteSi: "1. Internal (අභ්‍යන්තර කණ්ඩායම, අඛණ්ඩ දියුණුව) vs External (ස්වාධීන තෙවන පාර්ශවය, විශ්වාසය/නියාමකයන්ට). 2. 4 Areas: Access control, Data management, IT policies, Disaster recovery.",
+            answerEn: [
+              "<strong>Internal Audit:</strong> Done by the organization's internal audit team for ongoing improvement and internal reporting.",
+              "<strong>External Audit:</strong> Done by an independent 3rd party to provide objective assurance to management, regulators, or stakeholders. (Both require <em>independence, competence, scope, and evidence quality</em>).",
+              "<strong>4 of 8 IT Audit Areas Here:</strong> (1) <strong>Access Control</strong> (accounts/lifecycle), (2) <strong>Data Management</strong> (backups/recovery), (3) <strong>IT Policies</strong> (staff compliance), (4) <strong>Disaster Recovery</strong> (restoration testing)."
+            ]
+          },
+          {
+            label: "d",
+            qEn: "List the 9-Step IT Audit Process, the 5 Evidence Collection Methods, and the 4 Qualities of Good Evidence.",
+            qSi: "IT විගණන පියවර 9, සාක්ෂි එකතු කිරීමේ ක්‍රම 5 (D-I-O-S-T) සහ හොඳ සාක්ෂියක ගුණාංග 4 ලැයිස්තුගත කරන්න.",
+            howToWriteSi: "පියවර 9 පිළිවෙළටත්, D-I-O-S-T ක්‍රම 5ත්, Relevant/Reliable/Sufficient/Documented ගුණාංග 4ත් පැහැදිලිව ලියන්න.",
+            answerEn: [
+              "<strong>9-Step Audit Process:</strong> 1. Plan → 2. Define scope → 3. Identify risks → 4. Collect evidence → 5. Evaluate controls → 6. Identify weaknesses → 7. Report findings → 8. Recommend actions → 9. Follow up.",
+              "<strong>5 Evidence Methods (D-I-O-S-T):</strong> <strong>D</strong>ocuments, <strong>I</strong>nterviews, <strong>O</strong>bservation, <strong>S</strong>ystem records (logs/configs), and <strong>T</strong>esting (sampling controls).",
+              "<strong>4 Qualities of Good Evidence:</strong> <strong>Relevant, Reliable, Sufficient, and Documented</strong>."
+            ]
+          },
+          {
+            label: "e",
+            qEn: "Write structured Audit Findings (Finding → Risk/Impact → Recommendation) for 3 of the LMS observations above.",
+            qSi: "ඉහත LMS නිරීක්ෂණ 3ක් සඳහා Finding → Risk/Impact → Recommendation ආකෘතියෙන් විගණන සොයාගැනීම් ලියන්න.",
+            howToWriteSi: "සෑම කරුණකටම 1. Finding (දැක්ක දේ), 2. Risk (වෙන හානිය), 3. Recommendation (විසඳුම) පැහැදිලිව වෙන් කර ලියන්න.",
+            answerEn: [
+              "<strong>1. Old Course Access:</strong> <em>Finding:</em> Lecturer sees old course records. <em>Risk:</em> Unnecessary student data exposure. <em>Recommendation:</em> Conduct periodic RBAC reviews and remove access when duties change.",
+              "<strong>2. Untested Backups:</strong> <em>Finding:</em> Backups taken but restore never tested. <em>Risk:</em> Backups may fail during disaster, causing data loss. <em>Recommendation:</em> Schedule and document periodic restore tests.",
+              "<strong>3. Active Former Staff Accounts:</strong> <em>Finding:</em> Two former employees have active logins. <em>Risk:</em> Unauthorized post-departure access. <em>Recommendation:</em> Disable accounts immediately on exit using an HR–IT exit checklist."
+            ]
+          }
+        ]
+      },
+
+      // ---------------- PAGE 9 ----------------
+      {
+        id: 9,
+        lecture: "Lecture 7",
+        titleEn: "Risk Assessment, Mitigation, Risk-to-Policy & RACI Matrix",
+        titleSi: "අවදානම් තක්සේරුව, පාලන උපාය මාර්ග සහ RACI අනුකෘතිය",
+        scenarioEn: "A busy hospital IT department sees rising phishing emails, accidental patient file deletions, malware on computers, and occasional power cuts. To improve network security, the hospital plans a new Firewall implementation involving the Network Admin, Net Sec Architect, Sys Admin, QA, and Security Analyst.",
+        scenarioSi: "කාර්යබහුල රෝහලක IT අංශයට Phishing ඊමේල්, අත්වැරදීමෙන් රෝගී දත්ත මැකීම, Malware සහ විදුලි බිඳවැටීම් වගේ අවදානම් එනවා. ජාල ආරක්ෂාවට අලුත් Firewall එකක් දාන්න භූමිකා 5ක් (Net Admin, Net Sec Architect, Sys Admin, QA, Sec Analyst) සම්බන්ධ වෙනවා. මෙයින් Lecture 7 හි සූත්‍ර 2, 5×5 Matrix, ATAR, Risk-to-Policy සහ RACI පරීක්ෂා කරනවා.",
+        questions: [
+          {
+            label: "a",
+            qEn: "Name the 4 Core IT Risk Categories and explain the 2 Risk Formulas.",
+            qSi: "IT අවදානම්වල මූලික කාණ්ඩ 4 නම් කර අවදානම් මනින සූත්‍ර 2 පැහැදිලි කරන්න.",
+            howToWriteSi: "1. 4 Categories: Security, Availability, Performance, Compliance. 2. Formulas: Likelihood × Impact සහ Threat × Vulnerability (පද 4ම කෙටියෙන් අර්ථ දක්වන්න).",
+            answerEn: [
+              "<strong>4 Core IT Risk Categories:</strong> <strong>Security</strong> (hacking/phishing), <strong>Availability</strong> (power cuts/downtime), <strong>Performance</strong> (slow systems), and <strong>Compliance</strong> (PDPA/legal breaches).",
+              "<strong>Formula 1:</strong> <strong>Risk = Likelihood × Impact</strong> (<em>Likelihood:</em> probability 1%–99%; <em>Impact:</em> damage severity in cost, downtime, or fines).",
+              "<strong>Formula 2:</strong> <strong>Cybersecurity Risk = Threat × Vulnerability</strong> (<em>Threat:</em> cause of incident like malware; <em>Vulnerability:</em> weakness/gap like unpatched PCs)."
+            ]
+          },
+          {
+            label: "b",
+            qEn: "Explain the bidirectional relationship between Risk Assessment and IT Policies, and how a 5×5 Risk Matrix helps.",
+            qSi: "අවදානම් තක්සේරුව සහ IT ප්‍රතිපත්ති අතර ද්වි-දිශා සම්බන්ධතාවය සහ 5×5 Risk Matrix එක උදව් වන හැටි පැහැදිලි කරන්න.",
+            howToWriteSi: "1. Bidirectional: Risk Assessment අවදානම් හොයනවා → IT Policy නීති හදනවා. 2. 5×5 Matrix: Likelihood × Severity අනුව Low සිට High දක්වා ප්‍රමුඛතාවය දී බුද්ධිමත්ව කළමනාකරණය කිරීම.",
+            answerEn: [
+              "<strong>Bidirectional Relationship:</strong> Risk assessment and IT policies have a <em>cause-and-effect</em> loop — Risk assessment identifies what could go wrong (e.g., phishing), and IT policies set mandatory rules &amp; controls to prevent or manage those risks.",
+              "<strong>5×5 Risk Matrix:</strong> Plots <strong>Likelihood (1–5)</strong> against <strong>Severity/Impact (1–5)</strong> to rank risks from <em>Low to High</em>. It helps the hospital focus budget first on High risks (Phishing 4×4, Malware 3×4) rather than trying to eliminate every minor risk."
+            ]
+          },
+          {
+            label: "c",
+            qEn: "Explain the 4 Risk Mitigation Strategies (A-T-A-R) with one hospital IT example each.",
+            qSi: "අවදානම් පාලන උපාය මාර්ග 4 (A-T-A-R) රෝහල් IT උදාහරණය බැගින් දී පැහැදිලි කරන්න.",
+            howToWriteSi: "Avoid, Transfer, Accept, Reduce යන 4ම සරල අර්ථය + රෝහල් උදාහරණය එක්ක ලියන්න.",
+            answerEn: [
+              "<strong>1. Avoid:</strong> Eliminate risk by stopping the risky activity (e.g., shutting down an old, insecure legacy patient web portal).",
+              "<strong>2. Transfer:</strong> Shift risk to a 3rd party (e.g., buying <strong>cyber insurance</strong> or outsourcing secure cloud backups).",
+              "<strong>3. Accept:</strong> Acknowledge low risk when control cost exceeds damage (e.g., accepting minor risk on a non-critical display screen).",
+              "<strong>4. Reduce (Mitigate):</strong> Apply controls to lower probability or impact (e.g., <strong>UPS/backup power</strong> for outages, <strong>MFA &amp; anti-malware</strong> for PCs)."
+            ]
+          },
+          {
+            label: "d",
+            qEn: "Describe the 5 Stages of Risk-to-Policy Transition using the hospital's Phishing risk as an example.",
+            qSi: "රෝහලේ Phishing අවදානම උදාහරණයට ගෙන Risk-to-Policy අදියර 5 විස්තර කරන්න.",
+            howToWriteSi: "අදියර 5 පිළිවෙළට ලියා Phishing ඊමේල් පාලනයට සම්බන්ධ කරන්න.",
+            answerEn: [
+              "<strong>1. Risk Identification &amp; Assessment:</strong> Identify Phishing as High Risk (4×4).",
+              "<strong>2. Defining Risk Appetite &amp; Tolerance:</strong> Hospital sets zero tolerance for patient record breaches.",
+              "<strong>3. Policy Formulation:</strong> Write Email Security &amp; Phishing Reporting Policy rules.",
+              "<strong>4. Enforcement &amp; Automation:</strong> Deploy email filtering gateways, MFA, and mandatory staff awareness training.",
+              "<strong>5. Monitoring &amp; Review:</strong> Track phishing click rates and update rules if new scams appear."
+            ]
+          },
+          {
+            label: "e",
+            qEn: "Explain R, A, C, I roles, apply RACI to the Firewall implementation steps, and list 5 Common RACI Mistakes.",
+            qSi: "R, A, C, I භූමිකා පැහැදිලි කර, Firewall පියවරවලට RACI යොදා, වැළැක්විය යුතු පොදු RACI වැරදි 5 ලැයිස්තුගත කරන්න.",
+            howToWriteSi: "1. R/A/C/I අර්ථය (එක පේළියකට එක 'A' පමණයි!). 2. Firewall: Design (Net Admin A/R), Segmentation/Prep (Architect A, Sys Admin R), Lab Testing (Net Admin A, QA R). 3. 5 Mistakes.",
+            answerEn: [
+              "<strong>RACI Roles:</strong> <strong>R</strong>esponsible (does work), <strong>A</strong>ccountable (single final owner), <strong>C</strong>onsulted (SMEs giving 2-way input), <strong>I</strong>nformed (kept updated).",
+              "<strong>Firewall Example:</strong> (1) <em>Architecture Design:</em> Net Admin (A/R), Architect &amp; Sys Admin (C); (2) <em>Segmentation &amp; Prep:</em> Architect (A), Sys Admin (R), QA (C); (3) <em>Lab Testing:</em> Net Admin (A), QA (R), Architect (C). Sec Analyst is (I) throughout.",
+              "<strong>5 Common Mistakes:</strong> (1) Multiple As on one task, (2) No A assigned, (3) Too many Cs, (4) Treating RACI as a one-time doc, (5) Using RACI for micro daily tasks instead of major deliverables."
+            ]
+          }
+        ]
+      },
+
+      // ---------------- PAGE 10 ----------------
+      {
+        id: 10,
+        lecture: "Lecture 8",
+        titleEn: "ICT for Development (ICT4D), Theories & Logic Model",
+        titleSi: "සංවර්ධනය සඳහා ICT (ICT4D), න්‍යායන් සහ Logic Model",
+        scenarioEn: "An NGO gives 50 free computers and internet access to a rural farming village in Sri Lanka. After one year, only a few young men use them for entertainment, while farmers still struggle with low crop prices and older women feel intimidated by English menus and online scams.",
+        scenarioSi: "NGO එකක් ලංකාවේ ගොවි ගමකට නොමිලේ පරිගණක 50ක් සහ Internet දෙනවා. අවුරුද්දකට පස්සේ තරුණයෝ ටික දෙනෙක් විනෝදයට විතරක් ඒවා පාවිච්චි කරනවා; ගොවීන්ට තාම හොඳ මිලක් නෑ, වයසක කාන්තාවෝ ඉංග්‍රීසි මෙනුවලටයි වංචාවලටයි බයයි. මෙයින් Lecture 8 හි Output vs Outcome, Top-Down vs Bottom-Up, ICT4D න්‍යායන්, Digital Literacy/Inclusion සහ Logic Model පරීක්ෂා කරනවා.",
+        questions: [
+          {
+            label: "a",
+            qEn: "Explain why 'Technology Output does not automatically equal Development Outcome' and list the 6 Characteristics of ICT4D.",
+            qSi: "'තාක්ෂණික ප්‍රතිදානය (Output) ස්වයංක්‍රීයව සංවර්ධන ප්‍රතිඵලයක් (Outcome) නොවන' බව පැහැදිලි කර ICT4D ලක්ෂණ 6 ලැයිස්තුගත කරන්න.",
+            howToWriteSi: "1. Impact Chain: Output (පරිගණක 50) → Immediate Use → Outcome (ආදායම/දැනුම වැඩිවීම). 2. 6 Characteristics: P-P-I-C-S-E.",
+            answerEn: [
+              "<strong>Output ≠ Outcome:</strong> Giving 50 computers is only a <em>Technology Output</em>. True <em>Development Outcome</em> happens only when villagers use them to gain better crop prices, learning, or income.",
+              "<strong>6 Characteristics of ICT4D (P-P-I-C-S-E):</strong> 1. <strong>People-centred</strong>, 2. <strong>Purpose-driven</strong>, 3. <strong>Inclusive</strong>, 4. <strong>Context-sensitive</strong>, 5. <strong>Sustainable</strong>, 6. <strong>Evidence-based</strong>."
+            ]
+          },
+          {
+            label: "b",
+            qEn: "Why did this Top-Down project fail? How would a Bottom-Up (Participatory Design) approach fix it?",
+            qSi: "මෙම Top-Down ව්‍යාපෘතිය අසාර්ථක වූයේ ඇයි? Bottom-Up (Participatory Design) ප්‍රවේශයෙන් එය නිවැරදි කරන්නේ කෙසේද?",
+            howToWriteSi: "1. Top-Down: ඉහළින් තීරණය කරලා ගමේ අවශ්‍යතා නොබලා දුන්නා. 2. Bottom-Up: ගොවීන් සහ කාන්තාවන් සමඟ එකතු වී සිංහල/දෙමළ කෘෂි සේවා සැලසුම් කිරීම.",
+            answerEn: [
+              "<strong>Why Top-Down Failed:</strong> The NGO made centralized decisions without asking villagers what they needed, ignoring language, gender, and farming priorities.",
+              "<strong>How Bottom-Up Fixes It:</strong> Uses <strong>Participatory Design</strong> — starting with farmers and older women to co-create local-language (Sinhala/Tamil) market-price apps, safe training, and mobile-friendly tools that match real daily needs."
+            ]
+          },
+          {
+            label: "c",
+            qEn: "Select 3 ICT4D Theories (one from each pillar) and apply them to this village.",
+            qSi: "ප්‍රධාන කණු 3න් එක බැගින් ICT4D න්‍යායන් 3ක් තෝරා මෙම ගමට අදාළව පැහැදිලි කරන්න.",
+            howToWriteSi: "1. Adoption/Tech (TAM හෝ DoI), 2. Social Process (Social Capital හෝ Institutional), 3. Development (Capability Approach හෝ SLF) ගමේ උදාහරණයට ගළපලා ලියන්න.",
+            answerEn: [
+              "<strong>1. Adoption &amp; Tech — TAM (Technology Acceptance Model):</strong> Older women rejected PCs because English menus lowered <em>perceived ease of use</em> and farmers saw low <em>perceived usefulness</em>.",
+              "<strong>2. Social Process — Social Capital Theory:</strong> Training local women's groups and farmer societies builds community trust and peer support to overcome fear.",
+              "<strong>3. Development — Capability Approach (Amartya Sen) / SLF:</strong> ICT should expand real human freedoms and strengthen farming livelihoods (not just drop hardware)."
+            ]
+          },
+          {
+            label: "d",
+            qEn: "Define Digital Literacy (4 Core Areas) and explain Digital Divide vs Digital Inclusion with 3 ways to improve inclusion.",
+            qSi: "Digital Literacy (ක්ෂේත්‍ර 4) අර්ථ දක්වා, Digital Divide සහ Digital Inclusion වෙනස සමඟ අන්තර්ග්‍රහණය වැඩි කරන ක්‍රම 3ක් ලියන්න.",
+            howToWriteSi: "1. Digital Literacy: Access & Use → Understand & Evaluate → Create & Communicate → Stay Safe. 2. Divide vs Inclusion + ක්‍රම 3 (භාෂාව, පුහුණුව, ආරක්ෂාව).",
+            answerEn: [
+              "<strong>Digital Literacy (4 Core Areas):</strong> Ability to safely (1) <em>Access &amp; Use</em>, (2) <em>Understand &amp; Evaluate</em>, (3) <em>Create &amp; Communicate</em>, and (4) <em>Stay Safe</em> online (scam awareness).",
+              "<strong>Digital Divide vs Inclusion:</strong> <em>Divide</em> is the gap in effective access, skills, language, and relevance (not just internet). <em>Inclusion</em> ensures equitable, meaningful, safe access for everyone.",
+              "<strong>3 Ways to Improve Inclusion:</strong> (1) Local-language (Sinhala/Tamil) training for women &amp; elders, (2) Mobile/low-bandwidth interfaces, (3) Assisted offline support &amp; scam-safety workshops."
+            ]
+          },
+          {
+            label: "e",
+            qEn: "Give 3 Sectoral Applications, name the 4 Pillars of the Knowledge Economy, and map this village to the ICT4D Logic Model.",
+            qSi: "ICT4D ආංශික යෙදුම් 3ක්, දැනුම ආර්ථිකයේ කණු 4 නම් කර, මෙම ව්‍යාපෘතිය ICT4D Logic Model එකට අනුරූපව දක්වන්න.",
+            howToWriteSi: "1. Apps 3: Agriculture, Health, Financial Inclusion (Kenya M-PESA). 2. Knowledge Economy 4 Pillars. 3. Logic Model: Inputs → Activities → Outputs → Outcomes → Impact (+ Measure Inclusion).",
+            answerEn: [
+              "<strong>3 Sectoral Applications:</strong> <em>Agriculture</em> (weather/market prices via mobile), <em>Health</em> (telemedicine/SMS reminders), <em>Financial Inclusion</em> (mobile wallets like Kenya's <strong>M-PESA</strong>).",
+              "<strong>4 Pillars of Knowledge Economy:</strong> (1) Education &amp; skills, (2) Innovation &amp; research, (3) ICT infrastructure, (4) Institutions &amp; entrepreneurship.",
+              "<strong>Logic Model:</strong> <strong>Inputs</strong> (50 PCs, budget, trainers) → <strong>Activities</strong> (local-language training) → <strong>Outputs</strong> (farmers trained) → <strong>Outcomes</strong> (better crop prices) → <strong>Impact</strong> (higher village income) + <strong>Measure Inclusion</strong> (by age, gender, income)."
+            ]
+          }
+        ]
+      },
+
+      // ---------------- PAGE 11 ----------------
+      {
+        id: 11,
+        lecture: "Lecture 9",
+        titleEn: "E-Democracy, Citizen Engagement & Digital Inclusion",
+        titleSi: "විද්‍යුත් ප්‍රජාතන්ත්‍රවාදය, පුරවැසි සහභාගීත්වය සහ ඩිජිටල් අන්තර්ග්‍රහණය",
+        scenarioEn: "Kaduwela Pradeshiya Sabha wants to improve its waste collection timetable and let residents suggest how to spend a local park budget. They post an English-only Facebook poll, but elderly citizens, low-income families, and Tamil-speaking residents complain they were ignored while one loud online group dominated the comments.",
+        scenarioSi: "කඩුවෙල ප්‍රාදේශීය සභාව කසළ එකතු කිරීමේ කාලසටහන දියුණු කරන්න සහ උද්‍යාන අයවැය වියදම් කරන හැටි අහන්න ඉංග්‍රීසි භාෂාවෙන් විතරක් Facebook Poll එකක් දානවා. වැඩිහිටියෝ, අඩු ආදායම් පවුල් සහ දෙමළ කතා කරන අයව මඟ හැරිලා; සද්දේ වැඩි එක කණ්ඩායමක් විතරක් Comment කරනවා. මෙයින් Lecture 9 හි E-Gov vs E-Democracy, B-T-A-I-O, I-C-I-C-E මට්ටම් 5 සහ vTaiwan/Participatory Budgeting පරීක්ෂා කරනවා.",
+        questions: [
+          {
+            label: "a",
+            qEn: "Compare E-Government vs E-Democracy using this Pradeshiya Sabha case.",
+            qSi: "මෙම ප්‍රාදේශීය සභා සිද්ධිය උදාහරණයට ගෙන E-Government සහ E-Democracy සංසන්දනය කරන්න.",
+            howToWriteSi: "Focus, Citizen Role, Main Question සහ කඩුවෙල උදාහරණය යන 4ම වෙන් කර ලියන්න.",
+            answerEn: [
+              "<strong>E-Government:</strong> Focuses on delivering public services online. Citizen is a <strong>service user</strong> asking <em>'Can I access the service?'</em> (e.g., paying local assessment tax online).",
+              "<strong>E-Democracy:</strong> Focuses on public participation in decision-making (Information, Consultation, Participation). Citizen is a <strong>participant and contributor</strong> asking <em>'Can I influence the decision?'</em> (e.g., voting on the park budget)."
+            ]
+          },
+          {
+            label: "b",
+            qEn: "State the 5 Reasons to Engage Citizens and 4 Digital Engagement Methods they can use.",
+            qSi: "පුරවැසියන් සම්බන්ධ කර ගැනීමට හේතු 5 (B-T-A-I-O) සහ භාවිතා කළ හැකි ඩිජිටල් ක්‍රම 4 සඳහන් කරන්න.",
+            howToWriteSi: "1. 5 Reasons: B-T-A-I-O. 2. 4 Digital Methods: Online surveys, Consultation portals, Online town halls, E-petitions / Feedback portals.",
+            answerEn: [
+              "<strong>5 Reasons (B-T-A-I-O):</strong> 1. <strong>Better decisions</strong>, 2. <strong>Trust</strong>, 3. <strong>Accountability</strong>, 4. <strong>Inclusion</strong>, 5. <strong>Ownership</strong>.",
+              "<strong>4 Digital Methods:</strong> (1) Trilingual online surveys, (2) Dedicated consultation/feedback portals, (3) Online town halls, (4) E-petitions &amp; moderated social media."
+            ]
+          },
+          {
+            label: "c",
+            qEn: "Map Kaduwela's waste collection project across all 5 Levels of Citizen Participation (I-C-I-C-E).",
+            qSi: "කඩුවෙල කසළ එකතු කිරීමේ ව්‍යාපෘතිය පුරවැසි සහභාගීත්ව මට්ටම් 5 (I-C-I-C-E) ට අනුරූපව දක්වන්න.",
+            howToWriteSi: "Inform → Consult → Involve → Collaborate → Empower යන පිළිවෙළට කඩුවෙල කසළ උදාහරණය ගළපලා ලියන්න.",
+            answerEn: [
+              "<strong>1. Inform:</strong> Publish clear waste collection timetables via web, WhatsApp, and printed notices.",
+              "<strong>2. Consult:</strong> Ask residents' opinions on new collection times using trilingual surveys + phone hotline.",
+              "<strong>3. Involve:</strong> Hold community workshops with residents during planning.",
+              "<strong>4. Collaborate:</strong> Form a joint council–citizen working group to co-design recycling centers.",
+              "<strong>5. Empower:</strong> Let residents vote directly on how to spend the local park/waste improvement budget."
+            ]
+          },
+          {
+            label: "d",
+            qEn: "Outline the 6 Steps for Meaningful E-Consultation and identify 4 risks shown in this scenario.",
+            qSi: "අර්ථවත් E-Consultation පියවර 6 දක්වා, මෙම සිද්ධියේ පෙනෙන අවදානම් 4ක් හඳුනා ගන්න.",
+            howToWriteSi: "1. 6 Steps: Define issue → Identify hard-to-reach → Clear info → Online+Offline feedback → Analyse fairly → Publish outcome. 2. 4 Risks: Digital divide, Unequal influence, Misinformation, Low trust.",
+            answerEn: [
+              "<strong>6 Steps for Meaningful E-Consultation:</strong> 1. Define the issue → 2. Identify affected/hard-to-reach groups → 3. Share clear, accessible info → 4. Invite <strong>online + offline</strong> feedback → 5. Analyse fairly &amp; protect privacy → 6. Publish outcome &amp; explain what changed and why.",
+              "<strong>4 Risks Shown Here:</strong> (1) <strong>Digital divide</strong> (elders/low-income excluded), (2) <strong>Unequal influence</strong> (one loud Facebook group dominated), (3) <strong>Misinformation / fake accounts</strong>, (4) <strong>Low trust</strong> if council ignores complaints."
+            ]
+          },
+          {
+            label: "e",
+            qEn: "Identify the 5 Types of Digital Divide and 6 Barrier Groups, and explain one international lesson.",
+            qSi: "ඩිජිටල් බෙදීමේ වර්ග 5 සහ අවදානම් කණ්ඩායම් 6 නම් කර, එක් ජාත්‍යන්තර ආදර්ශයක් (Estonia / vTaiwan / Participatory Budgeting) පැහැදිලි කරන්න.",
+            howToWriteSi: "1. 5 Divides: Access, Affordability, Skills, Accessibility, Language. 2. 6 Groups. 3. International Example: vTaiwan හෝ Participatory Budgeting කෙටියෙන් විස්තර කරන්න.",
+            answerEn: [
+              "<strong>5 Types of Digital Divide:</strong> Access (coverage), Affordability (data/devices), Skills, Accessibility (screen readers), and Language &amp; relevance.",
+              "<strong>6 Barrier Groups:</strong> Rural communities, low-income households, older people, people with disabilities, language minorities (e.g., Tamil speakers), and new digital users.",
+              "<strong>International Lesson — Taiwan's vTaiwan / Participatory Budgeting:</strong> <em>vTaiwan</em> combines online discussion, structured consultation, and face-to-face meetings to build consensus. <em>Participatory Budgeting</em> follows <strong>Suggest → Discuss → Choose (Vote)</strong> with offline access included."
+            ]
+          }
+        ]
+      },
+
+      // ---------------- PAGE 12 ----------------
+      {
+        id: 12,
+        lecture: "Lecture 10",
+        titleEn: "Case Study Analysis — India vs Estonia & Lessons for SL",
+        titleSi: "සිද්ධි අධ්‍යයනය: ඉන්දියාව vs එස්තෝනියාව සහ ශ්‍රී ලංකාවට පාඩම්",
+        scenarioEn: "Sri Lanka's digital leadership is reviewing two world-famous models before expanding national e-services: India's Digital India (serving 1.4B people with Aadhaar, UPI, DigiLocker, DBT) and Estonia's Digital State (serving 1.3M people with e-ID, X-Road, Once-Only, i-Voting, and strong defense after the 2007 DDoS attacks).",
+        scenarioSi: "ශ්‍රී ලංකාවේ ඩිජිටල් නායකත්වය ජාතික ඊ-සේවා පුළුල් කිරීමට පෙර ලෝක ප්‍රසිද්ධ ආදර්ශ 2ක් අධ්‍යයනය කරනවා: ඉන්දියාවේ Digital India (බිලියන 1.4, Aadhaar/UPI/DigiLocker/DBT) සහ එස්තෝනියාවේ Digital State (මිලියන 1.3, e-ID/X-Road/Once-Only/i-Voting සහ 2007 DDoS පාඩම්). මෙයින් Lecture 10 හි C-P-O-I-S-O-E, E-E-A-E-T-S, රටවල් 2 සංසන්දනය සහ ලංකාවට ගත යුතු පාඩම් පරීක්ෂා කරනවා.",
+        questions: [
+          {
+            label: "a",
+            qEn: "Explain Description vs Analysis vs Evaluation, and outline the 7-Step Case Study Analysis Framework.",
+            qSi: "Description, Analysis සහ Evaluation වෙනස පැහැදිලි කර පියවර 7 සිද්ධි අධ්‍යයන රාමුව (C-P-O-I-S-O-E) දක්වන්න.",
+            howToWriteSi: "1. 3 Levels: What happened? → How & why? → How well & impact?. 2. 7 Steps: C-P-O-I-S-O-E + 'Stated Goals ≠ Actual Results' රීතිය.",
+            answerEn: [
+              "<strong>3 Analytical Levels:</strong> <em>Description</em> (What happened?) → <em>Analysis</em> (How &amp; why?) → <em>Evaluation</em> (How well &amp; what impact?).",
+              "<strong>7-Step Framework (C-P-O-I-S-O-E):</strong> 1. <strong>Context</strong> (pop/economy), 2. <strong>Problem</strong> (root causes), 3. <strong>Objectives</strong> (Rule: <em>Stated Goals ≠ Actual Results</em>), 4. <strong>Implementation</strong> (tech/law/safeguards), 5. <strong>Stakeholders</strong>, 6. <strong>Outcomes</strong> (evidence of speed vs exclusion), 7. <strong>Evaluation &amp; Recommendations</strong> (sustainability &amp; transferability)."
+            ]
+          },
+          {
+            label: "b",
+            qEn: "List the 6 Success Criteria (E-E-A-E-T-S) and 6 Reasons ICT4D/E-Gov Projects Fail.",
+            qSi: "සාර්ථකත්වය මනින නිර්ණායක 6 (E-E-A-E-T-S) සහ ව්‍යාපෘති අසාර්ථක වීමට හේතු 6 ලැයිස්තුගත කරන්න.",
+            howToWriteSi: "E-E-A-E-T-S 6 සහ අසාර්ථක වෙන්න හේතු 6 පැහැදිලිව වෙන් කර ලියන්න.",
+            answerEn: [
+              "<strong>6 Success Criteria (E-E-A-E-T-S):</strong> 1. <strong>Effectiveness</strong> (solved problem?), 2. <strong>Efficiency</strong> (saved time/cost?), 3. <strong>Accessibility</strong>, 4. <strong>Equity</strong> (vulnerable included?), 5. <strong>Trust &amp; Safety</strong>, 6. <strong>Sustainability</strong>.",
+              "<strong>6 Reasons Projects Fail:</strong> (1) Digital divide, (2) Poor local fit, (3) Weak governance, (4) Security/privacy flaws, (5) Insufficient support/funding, (6) <strong>Premature removal of offline channels</strong> (causing exclusion)."
+            ]
+          },
+          {
+            label: "c",
+            qEn: "Explain India's 4 DPI Building Blocks and highlight 2 major risks.",
+            qSi: "ඉන්දියාවේ DPI ගොඩනැගිලි කොටස් 4 පැහැදිලි කර ප්‍රධාන අවදානම් 2ක් පෙන්වා දෙන්න.",
+            howToWriteSi: "1. Aadhaar (UIDAI), UPI (NPCI/RBI), DigiLocker, DBT යන 4 විස්තර කරන්න. 2. Risks: Rural biometric failures & Fraud/Exclusion.",
+            answerEn: [
+              "<strong>1. Aadhaar (UIDAI):</strong> 12-digit biometric ID for identity verification (<em>not</em> automatic proof of welfare eligibility).",
+              "<strong>2. UPI (NPCI / RBI):</strong> Instant interoperable bank-to-bank payments via QR codes and mobile apps.",
+              "<strong>3. DigiLocker:</strong> Digital platform to store and share verified official certificates.",
+              "<strong>4. DBT (Direct Benefit Transfer):</strong> Sends welfare payments directly to citizen bank accounts, cutting out middlemen.",
+              "<strong>2 Major Risks:</strong> (1) <em>Rural biometric auth failures</em> causing welfare exclusion for elders/laborers; (2) <em>UPI fraud / social engineering</em> and privacy concerns."
+            ]
+          },
+          {
+            label: "d",
+            qEn: "Explain Estonia's Core Digital Stack and the key lessons from Estonia's 2007 DDoS attacks.",
+            qSi: "එස්තෝනියාවේ Core Digital Stack එක පැහැදිලි කර 2007 DDoS ප්‍රහාරයෙන් ලැබුණු ප්‍රධාන පාඩම් සඳහන් කරන්න.",
+            howToWriteSi: "1. e-ID, X-Road, Once-Only Principle (e-Tax/e-Health), i-Voting. 2. 2007 DDoS Lesson: Incident Response, Monitoring, Backups, Cross-sector resilience.",
+            answerEn: [
+              "<strong>1. e-ID:</strong> Secure online authentication and legally binding digital signatures.",
+              "<strong>2. X-Road:</strong> Decentralized secure data-exchange layer (encryption, authentication, logging; no single central DB).",
+              "<strong>3. Once-Only Principle:</strong> Law forbids agencies from re-asking data already held lawfully elsewhere (powers <em>e-Tax</em> &amp; <em>e-Health</em> e-prescriptions).",
+              "<strong>4. i-Voting &amp; 2007 DDoS Attacks:</strong> Online voting brings device/trust risks. The 2007 DDoS attacks disrupted banks, media, and government — teaching the need for <strong>Incident Response (IR), continuous monitoring, backups, and cross-sector cyber resilience</strong>."
+            ]
+          },
+          {
+            label: "e",
+            qEn: "Recommend practical lessons Sri Lanka should adopt from BOTH India and Estonia.",
+            qSi: "ඉන්දියාව සහ එස්තෝනියාව යන දෙරටෙන්ම ශ්‍රී ලංකාව ගත යුතු ප්‍රායෝගික පාඩම් නිර්දේශ කරන්න.",
+            howToWriteSi: "1. ඉන්දියාවෙන් (DPI + Offline alternatives), 2. එස්තෝනියාවෙන් (Interoperability/Once-Only/Cyber resilience), 3. ලංකාවට ගැළපීම (Trilingual, Rural connectivity, PDPA).",
+            answerEn: [
+              "<strong>From India:</strong> Build low-cost, open-source shared <strong>DPI</strong> (GovPay, digital docs, SLUDI) for large-scale reach while keeping <strong>offline &amp; assisted counters</strong> so rural/elderly citizens are never excluded.",
+              "<strong>From Estonia:</strong> Strengthen inter-agency interoperability (<strong>NDX / LIFe</strong>), legally enforce the <strong>Once-Only Principle</strong>, and build strong national cyber resilience via <strong>Sri Lanka CERT|CC</strong>.",
+              "<strong>Local Adaptation:</strong> Adapt both models to Sri Lanka's <strong>trilingual needs (Sinhala/Tamil/English)</strong>, rural connectivity gaps, <strong>PDPA 2022</strong>, and institutional capacity."
+            ]
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT
+    // =========================================================================
+    let currentIndex = 0;
+    let isAnimating = false;
+    let allAnswersExpanded = false;
+    let isPaperMode = false;
+    let studiedPages = new Set();
+
+    // Safe localStorage wrapper (handles iframe restrictions gracefully)
+    function loadProgress() {
+      try {
+        const saved = localStorage.getItem('inte41023_studied_v1');
+        if (saved) studiedPages = new Set(JSON.parse(saved));
+      } catch (e) { /* ignore storage restrictions */ }
+    }
+    function saveProgress() {
+      try {
+        localStorage.setItem('inte41023_studied_v1', JSON.stringify([...studiedPages]));
+      } catch (e) { /* ignore storage restrictions */ }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => toast.classList.add('hidden'), 2200);
+    }
+
+    // =========================================================================
+    // RENDER PAGE
+    // =========================================================================
+    function renderPage(index) {
+      const sc = SCENARIOS[index];
+      const pageEl = document.getElementById('book-page');
+      const isStudied = studiedPages.has(sc.id);
+
+      // Update top nav badge
+      document.getElementById('nav-page-badge').textContent = `Page ${sc.id} / ${SCENARIOS.length} • ${sc.lecture}`;
+
+      // Build questions HTML
+      const questionsHtml = sc.questions.map((q, qIdx) => {
+        const openClass = allAnswersExpanded ? '' : 'hidden';
+        const btnText = allAnswersExpanded
+          ? 'උත්තරය සඟවන්න (Hide Answer)'
+          : 'උත්තරය සහ ලියන විදිහ බලන්න (Show Answer & Writing Guide)';
+
+        return `
+          <div class="card-surface rounded-2xl border border-slate-800 bg-slate-950/60 p-4 sm:p-5 transition-all">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-start gap-3">
+                <span class="w-8 h-8 rounded-xl bg-indigo-600/20 text-indigo-400 border border-indigo-500/30 font-extrabold text-sm flex items-center justify-center shrink-0 mt-0.5">
+                  (${q.label})
+                </span>
+                <div>
+                  <p class="font-bold text-sm sm:text-base leading-snug">${q.qEn}</p>
+                  <p class="font-sinhala text-xs sm:text-sm text-amber-400/95 dark:text-amber-300/90 mt-1.5 leading-relaxed">
+                    <span class="font-semibold">සිංහල තේරුම:</span> ${q.qSi}
+                  </p>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-300 border border-slate-700 shrink-0">
+                4 Marks
+              </span>
+            </div>
+
+            <div class="mt-3.5 pl-0 sm:pl-11">
+              <button type="button" data-qidx="${qIdx}"
+                class="btn-toggle-ans w-full sm:w-auto px-3.5 py-2 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-300 border border-indigo-500/30 text-xs font-bold transition flex items-center justify-center sm:justify-start gap-2">
+                <span>💡</span>
+                <span class="ans-btn-label">${btnText}</span>
+              </button>
+
+              <div id="ans-box-${qIdx}" class="answer-drawer ${openClass} mt-3 rounded-xl border border-emerald-500/25 bg-slate-900/90 p-3.5 sm:p-4 space-y-3">
+                <div class="rounded-lg bg-amber-500/10 border border-amber-500/25 p-2.5 text-xs sm:text-sm font-sinhala leading-relaxed">
+                  <span class="font-bold text-amber-400">✍️ ලියන විදිහ (Writing Guide):</span>
+                  <span class="opacity-95"> ${q.howToWriteSi}</span>
+                </div>
+                <div>
+                  <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-400 mb-1.5">✅ Simple Model Answer (Exam-Ready English)</p>
+                  <ul class="space-y-1.5 text-xs sm:text-sm leading-relaxed list-disc pl-5 opacity-95">
+                    ${q.answerEn.map(line => `<li>${line}</li>`).join('')}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      pageEl.innerHTML = `
+        <!-- Page Header -->
+        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-4 border-b border-slate-800/80">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap mb-1.5">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-indigo-600 text-white">Scenario ${sc.id}</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">${sc.lecture}</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-800/80 text-slate-300 border border-slate-700/70">20 Marks (5 × 4)</span>
+            </div>
+            <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight leading-snug">${sc.titleEn}</h1>
+            <p class="font-sinhala text-xs sm:text-sm text-indigo-400 font-semibold mt-0.5">${sc.titleSi}</p>
+          </div>
+
+          <button id="btn-mark-studied" type="button"
+            class="px-3.5 py-2.5 rounded-xl text-xs font-bold border transition flex items-center justify-center gap-2 shrink-0 ${
+              isStudied
+                ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+                : 'bg-slate-800/80 hover:bg-slate-700 text-slate-300 border-slate-700'
+            }">
+            <span>${isStudied ? '✅' : '⬜'}</span>
+            <span>${isStudied ? 'පාඩම් කළා (Studied)' : 'පාඩම් කළා ලෙස සලකුණු කරන්න'}</span>
+          </button>
+        </div>
+
+        <!-- Short Scenario Card (Simple English) -->
+        <section class="mt-5 grid grid-cols-1 lg:grid-cols-2 gap-3.5">
+          <div class="scenario-en-box rounded-2xl border border-indigo-500/30 bg-indigo-950/30 p-4 sm:p-5">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="text-base">📋</span>
+              <h2 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-indigo-400">Exam Scenario (Simple English)</h2>
+            </div>
+            <p class="text-sm sm:text-[15px] leading-relaxed font-medium">${sc.scenarioEn}</p>
+          </div>
+
+          <!-- Sinhala Explanation Box -->
+          <div class="scenario-si-box rounded-2xl border border-amber-500/30 bg-amber-950/20 p-4 sm:p-5">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="text-base">🇱🇰</span>
+              <h2 class="text-xs sm:text-sm font-extrabold font-sinhala text-amber-400">සිංහල පැහැදිලි කිරීම (Scenario Meaning)</h2>
+            </div>
+            <p class="font-sinhala text-xs sm:text-sm leading-relaxed">${sc.scenarioSi}</p>
+          </div>
+        </section>
+
+        <!-- 5 Sub-Questions -->
+        <section class="mt-6 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm sm:text-base font-extrabold flex items-center gap-2">
+              <span>📝</span>
+              <span>Structured Questions (a – e)</span>
+            </h2>
+            <span class="text-xs text-slate-400">Click any question to reveal answer</span>
+          </div>
+          ${questionsHtml}
+        </section>
+      `;
+
+      // Attach individual answer toggle listeners
+      pageEl.querySelectorAll('.btn-toggle-ans').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const qIdx = btn.getAttribute('data-qidx');
+          const box = document.getElementById(`ans-box-${qIdx}`);
+          const label = btn.querySelector('.ans-btn-label');
+          const isHidden = box.classList.toggle('hidden');
+          label.textContent = isHidden
+            ? 'උත්තරය සහ ලියන විදිහ බලන්න (Show Answer & Writing Guide)'
+            : 'උත්තරය සඟවන්න (Hide Answer)';
+        });
+      });
+
+      // Attach studied toggle listener
+      document.getElementById('btn-mark-studied').addEventListener('click', () => {
+        if (studiedPages.has(sc.id)) {
+          studiedPages.delete(sc.id);
+          showToast(`Page ${sc.id} unmarked.`);
+        } else {
+          studiedPages.add(sc.id);
+          showToast(`Page ${sc.id} — පාඩම් කළා ලෙස සටහන් කළා! 🎉`);
+        }
+        saveProgress();
+        updateProgressUI();
+        renderPage(currentIndex);
+        renderTOC();
+      });
+
+      // Update Prev/Next disabled states
+      document.getElementById('btn-prev').disabled = index === 0;
+      document.getElementById('btn-next').disabled = index === SCENARIOS.length - 1;
+
+      renderDots();
+    }
+
+    // =========================================================================
+    // 3D PAGE FLIP NAVIGATION
+    // =========================================================================
+    function flipToPage(targetIndex) {
+      if (isAnimating || targetIndex < 0 || targetIndex >= SCENARIOS.length || targetIndex === currentIndex) return;
+      isAnimating = true;
+      const direction = targetIndex > currentIndex ? 'next' : 'prev';
+      const pageEl = document.getElementById('book-page');
+
+      pageEl.classList.remove('anim-next-in', 'anim-prev-in', 'anim-next-out', 'anim-prev-out');
+      pageEl.classList.add(direction === 'next' ? 'anim-next-out' : 'anim-prev-out');
+
+      setTimeout(() => {
+        currentIndex = targetIndex;
+        renderPage(currentIndex);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        pageEl.classList.remove('anim-next-out', 'anim-prev-out');
+        pageEl.classList.add(direction === 'next' ? 'anim-next-in' : 'anim-prev-in');
+        setTimeout(() => {
+          pageEl.classList.remove('anim-next-in', 'anim-prev-in');
+          isAnimating = false;
+        }, 290);
+      }, 190);
+    }
+
+    // =========================================================================
+    // UI HELPERS (Dots, Progress, TOC, Hooks)
+    // =========================================================================
+    function renderDots() {
+      const container = document.getElementById('page-dots');
+      container.innerHTML = SCENARIOS.map((sc, i) => {
+        const active = i === currentIndex;
+        const studied = studiedPages.has(sc.id);
+        let cls = 'w-2.5 h-2.5 rounded-full transition-all ';
+        if (active) cls += 'w-7 bg-indigo-500';
+        else if (studied) cls += 'bg-emerald-400/80 hover:bg-emerald-300';
+        else cls += 'bg-slate-700 hover:bg-slate-500';
+        return `<button type="button" aria-label="Go to Page ${sc.id}" data-goto="${i}" class="${cls}" title="Page ${sc.id}: ${sc.lecture}"></button>`;
+      }).join('');
+
+      container.querySelectorAll('button').forEach(b => {
+        b.addEventListener('click', () => flipToPage(Number(b.getAttribute('data-goto'))));
+      });
+    }
+
+    function updateProgressUI() {
+      const count = studiedPages.size;
+      const pct = Math.round((count / SCENARIOS.length) * 100);
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+      document.getElementById('progress-text').textContent = `${count}/${SCENARIOS.length}`;
+      document.getElementById('toc-progress-label').textContent = `${count} of ${SCENARIOS.length} studied (${pct}%)`;
+    }
+
+    function renderTOC() {
+      const list = document.getElementById('toc-list');
+      list.innerHTML = SCENARIOS.map((sc, i) => {
+        const active = i === currentIndex;
+        const studied = studiedPages.has(sc.id);
+        return `
+          <button type="button" data-toc-idx="${i}"
+            class="w-full text-left p-3 rounded-xl border transition flex items-start justify-between gap-2 ${
+              active
+                ? 'bg-indigo-600/20 border-indigo-500/60 text-white'
+                : 'bg-slate-800/50 hover:bg-slate-800 border-slate-800 text-slate-300'
+            }">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 text-[11px] font-bold">
+                <span class="text-indigo-400">Page ${sc.id}</span>
+                <span class="text-slate-500">•</span>
+                <span class="text-emerald-400">${sc.lecture}</span>
+              </div>
+              <p class="text-xs font-bold truncate mt-0.5">${sc.titleEn}</p>
+              <p class="text-[11px] font-sinhala text-slate-400 truncate">${sc.titleSi}</p>
+            </div>
+            <span class="text-sm shrink-0">${studied ? '✅' : '📄'}</span>
+          </button>
+        `;
+      }).join('');
+
+      list.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-toc-idx'));
+          document.getElementById('toc-overlay').classList.add('hidden');
+          flipToPage(idx);
+        });
+      });
+    }
+
+    function renderHooksModal() {
+      const grid = document.getElementById('hooks-grid');
+      grid.innerHTML = MEMORY_HOOKS.map(h => `
+        <div class="rounded-2xl border border-slate-800 bg-slate-950/70 p-3.5">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 font-extrabold text-xs tracking-wide">${h.hook}</span>
+            <span class="text-[11px] font-bold text-slate-400">${h.lec}</span>
+          </div>
+          <p class="text-xs font-bold text-white">${h.title}</p>
+          <p class="text-xs text-slate-300 mt-1 leading-relaxed">${h.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS (Buttons, Keyboard, Swipe)
+    // =========================================================================
+    document.getElementById('btn-prev').addEventListener('click', () => flipToPage(currentIndex - 1));
+    document.getElementById('btn-next').addEventListener('click', () => flipToPage(currentIndex + 1));
+
+    // TOC Drawer
+    const tocOverlay = document.getElementById('toc-overlay');
+    document.getElementById('btn-toc').addEventListener('click', () => {
+      renderTOC();
+      tocOverlay.classList.remove('hidden');
+    });
+    document.getElementById('btn-close-toc').addEventListener('click', () => tocOverlay.classList.add('hidden'));
+    document.getElementById('toc-backdrop').addEventListener('click', () => tocOverlay.classList.add('hidden'));
+    document.getElementById('btn-reset-progress').addEventListener('click', () => {
+      studiedPages.clear();
+      saveProgress();
+      updateProgressUI();
+      renderPage(currentIndex);
+      renderTOC();
+      showToast('Progress reset.');
+    });
+
+    // Memory Hooks Modal
+    const hooksModal = document.getElementById('hooks-modal');
+    document.getElementById('btn-hooks').addEventListener('click', () => {
+      hooksModal.classList.remove('hidden');
+      hooksModal.classList.add('flex');
+    });
+    const closeHooks = () => {
+      hooksModal.classList.add('hidden');
+      hooksModal.classList.remove('flex');
+    };
+    document.getElementById('btn-close-hooks').addEventListener('click', closeHooks);
+    document.getElementById('hooks-backdrop').addEventListener('click', closeHooks);
+
+    // Expand / Collapse All Answers
+    document.getElementById('btn-toggle-all').addEventListener('click', () => {
+      allAnswersExpanded = !allAnswersExpanded;
+      document.getElementById('toggle-all-text').textContent = allAnswersExpanded ? 'Hide All Answers' : 'Show All Answers';
+      document.getElementById('toggle-all-icon').textContent = allAnswersExpanded ? '🙈' : '👁️';
+      renderPage(currentIndex);
+      showToast(allAnswersExpanded ? 'All answers expanded.' : 'All answers collapsed.');
+    });
+
+    // Dark Mode / Warm Paper Mode Toggle
+    document.getElementById('btn-theme').addEventListener('click', () => {
+      isPaperMode = !isPaperMode;
+      const html = document.documentElement;
+      if (isPaperMode) {
+        html.classList.remove('dark');
+        html.classList.add('paper-mode');
+        document.getElementById('theme-icon').textContent = '🌙';
+        document.getElementById('theme-label').textContent = 'Dark Mode';
+        showToast('Warm Paper Book Mode enabled 📖');
+      } else {
+        html.classList.remove('paper-mode');
+        html.classList.add('dark');
+        document.getElementById('theme-icon').textContent = '📖';
+        document.getElementById('theme-label').textContent = 'Paper Mode';
+        showToast('Dark Study Mode enabled 🌙');
+      }
+    });
+
+    // Keyboard Arrow Navigation
+    document.addEventListener('keydown', (e) => {
+      if (!tocOverlay.classList.contains('hidden') || !hooksModal.classList.contains('hidden')) {
+        if (e.key === 'Escape') {
+          tocOverlay.classList.add('hidden');
+          closeHooks();
+        }
+        return;
+      }
+      if (e.key === 'ArrowRight') flipToPage(currentIndex + 1);
+      if (e.key === 'ArrowLeft') flipToPage(currentIndex - 1);
+    });
+
+    // Mobile Swipe Support
+    let touchStartX = 0;
+    let touchStartY = 0;
+    const bookStage = document.querySelector('.book-stage');
+    bookStage.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    bookStage.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      const dy = e.changedTouches[0].screenY - touchStartY;
+      if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        if (dx < 0) flipToPage(currentIndex + 1);
+        else flipToPage(currentIndex - 1);
+      }
+    }, { passive: true });
+
+    // =========================================================================
+    // INITIALIZE APP
+    // =========================================================================
+    loadProgress();
+    renderHooksModal();
+    updateProgressUI();
+    renderPage(0);
+  </script>
+</body>
+</html>
